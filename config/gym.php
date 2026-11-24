@@ -2,8 +2,12 @@
 
 return [
     'name' => 'GyM mSL',
-    'description' => 'Gimnasio en Huancayo, Perú.',
+    'description' => 'Gimnasio de barrio en Huancayo: musculación con acompañamiento y clases grupales. Tarifario completo, sin matrícula.',
     'whatsapp' => '51999999999',
+    'whatsapp_display' => '999 999 999',
+    'address' => 'Jr. Ejemplo 123, Huancayo',
+    'maps_url' => 'https://www.google.com/maps/search/?api=1&query=Huancayo%2C%20Per%C3%BA',
+    'timezone' => 'America/Lima',
 
     'navigation' => [
         'home' => 'Inicio',
@@ -15,5 +19,114 @@ return [
         'about' => 'Nosotros',
         'faq' => 'FAQ',
         'contact' => 'Contacto',
+    ],
+
+    'primary_navigation' => [
+        'classes' => 'Clases',
+        'schedule' => 'Horario',
+        'pricing' => 'Tarifas',
+        'facilities' => 'Instalaciones',
+        'contact' => 'Contacto',
+    ],
+
+    'hours' => [
+        'weekdays' => [
+            'label' => 'Lunes a viernes',
+            'open' => '06:00',
+            'close' => '22:00',
+        ],
+        'saturday' => [
+            'label' => 'Sábado',
+            'open' => '07:00',
+            'close' => '14:00',
+        ],
+        'sunday' => [
+            'label' => 'Domingo',
+            'open' => null,
+            'close' => null,
+        ],
+    ],
+
+    'plans' => [
+        [
+            'slug' => 'mensual',
+            'name' => 'Mensual',
+            'price' => 80,
+            'unit' => 'al mes',
+            'summary' => 'Sala completa y dos clases por semana.',
+            'includes' => [
+                'Sala de musculación sin límite de horario',
+                'Dos clases grupales por semana',
+                'Rutina inicial armada con un entrenador',
+            ],
+            'featured' => false,
+        ],
+        [
+            'slug' => 'trimestral',
+            'name' => 'Trimestral',
+            'price' => 210,
+            'unit' => 'tres meses',
+            'summary' => 'El más pedido. Congelas una semana si viajas.',
+            'includes' => [
+                'Todo lo del plan mensual',
+                'Tres meses corridos, sin renovación automática',
+                'Seguimiento de la rutina cada mes',
+            ],
+            'featured' => true,
+        ],
+        [
+            'slug' => 'clase-suelta',
+            'name' => 'Clase suelta',
+            'price' => 10,
+            'unit' => 'por clase',
+            'summary' => 'Pagas solo la clase a la que entras.',
+            'includes' => [
+                'Funcional, spinning o baile',
+                'Sin inscripción previa',
+                'Puedes venir a probar una vez gratis',
+            ],
+            'featured' => false,
+        ],
+    ],
+
+    'zones' => [
+        [
+            'scene' => 'musculacion',
+            'label' => 'Sala 1 · Musculación',
+            'detail' => 'Rack, banco y mancuernas de 2 a 30 kg.',
+        ],
+        [
+            'scene' => 'funcional',
+            'label' => 'Sala 2 · Funcional',
+            'detail' => 'Kettlebells, balones y colchonetas.',
+        ],
+        [
+            'scene' => 'entrada',
+            'label' => 'Entrada',
+            'detail' => 'A media cuadra del mercado, con reja abierta hasta el cierre.',
+        ],
+    ],
+
+    'schedule' => [
+        'weekdays' => [
+            ['start' => '06:00', 'end' => '07:00', 'title' => 'Funcional', 'room' => 'Sala 2'],
+            ['start' => '19:00', 'end' => '20:00', 'title' => 'Spinning', 'room' => 'Sala 1'],
+            ['start' => '20:00', 'end' => '21:00', 'title' => 'Baile', 'room' => 'Sala 2'],
+        ],
+        'saturday' => [
+            ['start' => '08:00', 'end' => '09:00', 'title' => 'Funcional en grupo', 'room' => 'Sala 2'],
+            ['start' => '09:00', 'end' => '10:00', 'title' => 'Spinning', 'room' => 'Sala 1'],
+        ],
+        'always' => [
+            'weekdays' => 'Musculación libre todo el horario · Sala 1',
+            'saturday' => 'Sala abierta hasta el cierre · Sala 1',
+        ],
+    ],
+
+    'not_charged' => [
+        'Matrícula',
+        'Inscripción',
+        'Permanencia mínima',
+        'La primera visita',
     ],
 ];

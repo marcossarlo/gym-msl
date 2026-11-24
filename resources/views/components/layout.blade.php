@@ -6,33 +6,36 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>{{ $title ? $title.' · '.config('gym.name') : config('gym.name') }}</title>
+        <title>{{ $title ? $title.' · '.config('gym.name') : config('gym.name').' · Gimnasio de barrio en Huancayo' }}</title>
         <meta name="description" content="{{ config('gym.description') }}">
+        <meta name="theme-color" content="#16130f">
 
-        @fonts
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="min-h-screen bg-stone-50 text-stone-950 antialiased">
+    <body class="min-h-screen">
         <a
             href="#contenido"
-            class="sr-only rounded-full bg-stone-950 px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50"
+            class="sr-only bg-tinta px-4 py-3 text-sm font-semibold text-papel focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50"
         >
             Saltar al contenido
         </a>
 
-        <header class="border-b border-stone-200 bg-white">
-            <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
-                <a href="{{ route('home') }}" class="text-lg font-extrabold tracking-tight">
-                    GyM <span class="text-lime-500">mSL</span>
+        <header class="on-dark sticky top-0 z-40 border-b-[3px] border-tinta bg-tinta text-papel">
+            <div class="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-5 py-3">
+                <a href="{{ route('home') }}" class="flex items-baseline gap-2.5" aria-label="{{ config('gym.name') }}, inicio">
+                    <span class="font-display text-[27px] font-extrabold uppercase leading-none tracking-[0.14em] text-esmalte">
+                        GyM mSL
+                    </span>
+                    <span class="hidden text-[10px] uppercase tracking-[0.22em] text-papel/70 sm:inline">Huancayo</span>
                 </a>
 
-                <nav class="hidden items-center gap-4 text-[13px] font-medium lg:flex" aria-label="Navegación principal">
-                    @foreach (config('gym.navigation') as $routeName => $label)
+                <nav class="hidden items-center gap-7 text-[10px] font-medium uppercase tracking-[0.2em] lg:flex" aria-label="Navegación principal">
+                    @foreach (config('gym.primary_navigation') as $routeName => $label)
                         <a
                             href="{{ route($routeName) }}"
                             @class([
-                                'text-stone-950' => request()->routeIs($routeName),
-                                'text-stone-500 transition hover:text-stone-950' => ! request()->routeIs($routeName),
+                                'text-esmalte' => request()->routeIs($routeName),
+                                'text-papel/70 transition-colors hover:text-papel' => ! request()->routeIs($routeName),
                             ])
                         >
                             {{ $label }}
@@ -40,43 +43,40 @@
                     @endforeach
                 </nav>
 
-                <a
-                    href="{{ route('trial') }}"
-                    class="hidden rounded-full bg-stone-950 px-4 py-2 text-sm font-semibold text-white transition hover:bg-stone-800 sm:inline-flex"
-                >
-                    Prueba gratis
-                </a>
-
-                <details class="relative lg:hidden">
-                    <summary class="cursor-pointer list-none rounded-full border border-stone-300 px-4 py-2 text-sm font-semibold marker:hidden [&::-webkit-details-marker]:hidden">
-                        Menú
-                    </summary>
-
-                    <nav
-                        class="absolute right-0 z-20 mt-2 w-60 rounded-2xl border border-stone-200 bg-white p-2 shadow-xl"
-                        aria-label="Navegación móvil"
+                <div class="flex items-center gap-2">
+                    <a
+                        href="https://wa.me/{{ config('gym.whatsapp') }}?text={{ urlencode('Hola, quiero reservar la clase de prueba en GyM mSL.') }}"
+                        class="hidden items-center gap-2 border-2 border-esmalte px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-esmalte transition-colors hover:bg-esmalte hover:text-tinta sm:inline-flex"
                     >
-                        @foreach (config('gym.navigation') as $routeName => $label)
-                            <a
-                                href="{{ route($routeName) }}"
-                                @class([
-                                    'block rounded-xl px-3 py-2 text-sm',
-                                    'bg-stone-100 font-semibold text-stone-950' => request()->routeIs($routeName),
-                                    'text-stone-600 hover:bg-stone-50 hover:text-stone-950' => ! request()->routeIs($routeName),
-                                ])
-                            >
-                                {{ $label }}
-                            </a>
-                        @endforeach
+                        <x-icon name="whatsapp" class="h-4 w-4" />
+                        Escríbenos
+                    </a>
 
-                        <a
-                            href="{{ route('trial') }}"
-                            class="mt-1 block rounded-xl bg-stone-950 px-3 py-2 text-sm font-semibold text-white"
+                    <details class="relative lg:hidden">
+                        <summary class="flex cursor-pointer list-none items-center gap-2 border-2 border-papel/40 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-papel marker:hidden [&::-webkit-details-marker]:hidden">
+                            <x-icon name="menu" class="h-4 w-4" />
+                            Menú
+                        </summary>
+
+                        <nav
+                            class="absolute right-0 z-30 mt-2 w-64 border-[3px] border-tinta bg-papel p-2 text-tinta"
+                            aria-label="Navegación móvil"
                         >
-                            Prueba gratis
-                        </a>
-                    </nav>
-                </details>
+                            @foreach (config('gym.navigation') as $routeName => $label)
+                                <a
+                                    href="{{ route($routeName) }}"
+                                    @class([
+                                        'block px-3 py-2 text-[11px] font-medium uppercase tracking-[0.16em]',
+                                        'bg-tinta text-esmalte' => request()->routeIs($routeName),
+                                        'text-tinta/70 hover:bg-papel-hondo hover:text-tinta' => ! request()->routeIs($routeName),
+                                    ])
+                                >
+                                    {{ $label }}
+                                </a>
+                            @endforeach
+                        </nav>
+                    </details>
+                </div>
             </div>
         </header>
 
@@ -84,20 +84,48 @@
             {{ $slot }}
         </main>
 
-        <footer class="border-t border-stone-200 bg-white">
-            <div class="mx-auto max-w-6xl px-5 py-10">
-                <p class="font-extrabold tracking-tight">GyM mSL</p>
-                <p class="mt-1 text-sm text-stone-500">Huancayo, Perú</p>
+        <footer class="on-dark border-t-[3px] border-tinta bg-tinta text-papel">
+            <div class="mx-auto max-w-[1200px] px-5 py-12">
+                <div class="grid gap-10 md:grid-cols-[1.1fr_1fr_1.1fr]">
+                    <div>
+                        <p class="font-display text-3xl font-extrabold uppercase leading-none tracking-[0.14em] text-esmalte">
+                            GyM mSL
+                        </p>
+                        <p class="mt-3 text-sm text-papel/70">{{ config('gym.address') }}</p>
+                        <p class="mt-3 text-sm text-papel/70">
+                            L–V 6:00–22:00<br>
+                            S 7:00–14:00
+                        </p>
+                        <a
+                            href="https://wa.me/{{ config('gym.whatsapp') }}"
+                            class="mt-4 inline-flex items-center gap-2 border-2 border-papel/35 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] transition-colors hover:border-esmalte hover:text-esmalte"
+                        >
+                            <x-icon name="whatsapp" class="h-4 w-4" />
+                            WhatsApp · {{ config('gym.whatsapp_display') }}
+                        </a>
+                    </div>
 
-                <nav class="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm text-stone-500" aria-label="Navegación del pie de página">
-                    @foreach (config('gym.navigation') as $routeName => $label)
-                        <a href="{{ route($routeName) }}" class="transition hover:text-stone-950">{{ $label }}</a>
-                    @endforeach
-                </nav>
+                    <nav class="grid grid-cols-2 gap-x-6 gap-y-2 self-start" aria-label="Navegación del pie de página">
+                        @foreach (config('gym.navigation') as $routeName => $label)
+                            <a href="{{ route($routeName) }}" class="text-[11px] uppercase tracking-[0.16em] text-papel/60 transition-colors hover:text-papel">
+                                {{ $label }}
+                            </a>
+                        @endforeach
+                    </nav>
 
-                <p class="mt-6 text-xs text-stone-400">
-                    © {{ date('Y') }} {{ config('gym.name') }}. Todos los derechos reservados.
-                </p>
+                    <div>
+                        <p class="text-[10px] uppercase tracking-[0.24em] text-papel/60">Sitio de demostración</p>
+                        <p class="mt-3 text-xs leading-relaxed text-papel/60">
+                            Precios, horarios, dirección y teléfono son datos de ejemplo. Las imágenes de las salas son
+                            ilustraciones dibujadas, no fotografías del local.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-10 flex flex-wrap justify-between gap-3 border-t border-papel/15 pt-5 text-[10px] uppercase tracking-[0.18em] text-papel/60">
+                    <span>© {{ date('Y') }} {{ config('gym.name') }}</span>
+                    <span>Tipografías: Big Shoulders Display y Archivo · SIL OFL</span>
+                </div>
             </div>
         </footer>
     </body>

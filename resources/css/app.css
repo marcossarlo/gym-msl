@@ -4,7 +4,127 @@
 @source '../../storage/framework/views/*.php';
 @source '../../resources/views/**/*.blade.php';
 
+@font-face {
+    font-family: 'Big Shoulders Display';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('../fonts/big-shoulders-display-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+        U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: 'Big Shoulders Display';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('../fonts/big-shoulders-display-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+        U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+        U+A720-A7FF;
+}
+
+@font-face {
+    font-family: 'Archivo';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('../fonts/archivo-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+        U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: 'Archivo';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('../fonts/archivo-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+        U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+        U+A720-A7FF;
+}
+
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Archivo', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+    --font-display: 'Big Shoulders Display', 'Archivo', ui-sans-serif, system-ui, sans-serif;
+
+    --color-esmalte: #efb51b;
+    --color-esmalte-hondo: #d79f0c;
+    --color-tinta: #16130f;
+    --color-tinta-suave: #4a3d16;
+    --color-rojo: #c42b1c;
+    --color-rojo-hondo: #9c1f13;
+    --color-papel: #f7f1e1;
+    --color-papel-hondo: #e7dcc2;
+    --color-azul: #1c3f6e;
+    --color-azul-claro: #2f5c96;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 5rem;
+    }
+
+    body {
+        background-color: var(--color-esmalte);
+        color: var(--color-tinta);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+    }
+
+    ::selection {
+        background-color: var(--color-tinta);
+        color: var(--color-esmalte);
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--color-tinta);
+        outline-offset: 3px;
+    }
+
+    .on-dark :focus-visible {
+        outline-color: var(--color-papel);
+    }
+
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-tinta) transparent;
+    }
+
+    ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background-color: var(--color-tinta);
+    }
+
+    ::-webkit-scrollbar-track {
+        background-color: var(--color-papel-hondo);
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background-color: var(--color-rojo);
+    }
+}
+
+@layer components {
+    .zone-grid .zone {
+        transition: opacity 220ms ease-out;
+    }
+
+    .zone-grid:hover .zone {
+        opacity: 0.4;
+    }
+
+    .zone-grid .zone:hover,
+    .zone-grid .zone:focus-within {
+        opacity: 1;
+    }
+
 }

@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-24T03:38:28Z",
+  "title": "Design System: GyM mSL",
+  "extensions": {
+    "colorMeta": {
+      "enamel-yellow": {
+        "role": "primary",
+        "displayName": "Esmalte de pared",
+        "canonical": "#efb51b",
+        "tonalRamp": ["#2b2003", "#4a3806", "#6a5008", "#8a680a", "#a9800d", "#c99810", "#efb51b", "#f7dc8f"]
+      },
+      "enamel-shadow": {
+        "role": "primary",
+        "displayName": "Esmalte en sombra",
+        "canonical": "#d79f0c",
+        "tonalRamp": ["#2a1f02", "#4a3705", "#6a4f08", "#8a670a", "#a97f0c", "#c88f0e", "#d79f0c", "#e8bc5a"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#16130f",
+        "tonalRamp": ["#16130f", "#2a251d", "#3f372b", "#554a3a", "#6b5e4a", "#84765f", "#a29886", "#d2cbbd"]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Tinta suave",
+        "canonical": "#4a3d16",
+        "tonalRamp": ["#17130c", "#2a2319", "#3d3326", "#504434", "#635542", "#776852", "#8b7b63", "#a1907a"]
+      },
+      "signal-red": {
+        "role": "secondary",
+        "displayName": "Rojo de señal",
+        "canonical": "#c42b1c",
+        "tonalRamp": ["#2a0603", "#4a0b06", "#6b1009", "#8b150c", "#ab1a0f", "#c42b1c", "#e2614f", "#f2a99e"]
+      },
+      "signal-red-deep": {
+        "role": "secondary",
+        "displayName": "Rojo de señal, hondo",
+        "canonical": "#9c1f13",
+        "tonalRamp": ["#220502", "#3c0905", "#560d07", "#701109", "#8a150b", "#9c1f13", "#b8483a", "#d18a80"]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "canonical": "#f7f1e1",
+        "tonalRamp": ["#3b3527", "#5c5440", "#7d7359", "#9e9273", "#bfb28d", "#dcd0ae", "#f7f1e1", "#fdfaf3"]
+      },
+      "paper-shade": {
+        "role": "neutral",
+        "displayName": "Papel en sombra",
+        "canonical": "#e7dcc2",
+        "tonalRamp": ["#403a2b", "#615843", "#82775c", "#a3976f", "#c4b78d", "#d8cbab", "#e7dcc2", "#f3ecd9"]
+      },
+      "closing-blue": {
+        "role": "tertiary",
+        "displayName": "Azul de cierre",
+        "canonical": "#1c3f6e",
+        "tonalRamp": ["#081424", "#0e2240", "#14305c", "#1c3f6e", "#2f5c96", "#4a7cba", "#8aa9d1", "#cddbec"]
+      },
+      "closing-blue-light": {
+        "role": "tertiary",
+        "displayName": "Azul de cierre, claro",
+        "canonical": "#2f5c96",
+        "tonalRamp": ["#0a1728", "#102743", "#17375e", "#1d4779", "#255a92", "#2f5c96", "#5b87bb", "#9db9d9"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Titular de portada únicamente; dos líneas forzadas, mayúsculas, 0.86 de interlínea." },
+      "headline-lg": { "displayName": "Headline lg", "purpose": "Cierre de página sobre la banda azul, donde el titular vuelve a crecer." },
+      "headline": { "displayName": "Headline", "purpose": "Títulos de sección; mismo tratamiento condensado, un escalón abajo." },
+      "title": { "displayName": "Title", "purpose": "Nombre del plan en la tabla de tarifas." },
+      "title-md": { "displayName": "Title md", "purpose": "Marca de cabecera, nombre de plan en el panel y título de la placa de acción." },
+      "title-sm": { "displayName": "Title sm", "purpose": "Rótulos de zona, cabeceras de día del horario y subtítulos de panel." },
+      "price": { "displayName": "Price", "purpose": "Cifra del tarifario completo con numerales tabulares." },
+      "price-sm": { "displayName": "Price sm", "purpose": "La misma cifra dentro del panel de portada." },
+      "body": { "displayName": "Body", "purpose": "Texto corrido en Archivo, 44–46 caracteres por línea." },
+      "body-sm": { "displayName": "Body sm", "purpose": "Resúmenes de plan, listas de inclusión y notas al pie del tarifario." },
+      "caption": { "displayName": "Caption", "purpose": "Detalle de zona y metadatos sobre fondo oscuro." },
+      "label": { "displayName": "Label", "purpose": "Navegación, botones, marcas de demostración y estado abierto/cerrado." },
+      "label-sm": { "displayName": "Label sm", "purpose": "Cabecera del panel de tarifario, rótulo de ilustración, eje y sala del horario; piso de 9px del sistema." }
+    },
+    "shadows": [
+      {
+        "name": "paper-lift",
+        "value": "0 26px 44px -32px rgba(22, 19, 15, 0.9)",
+        "purpose": "Única elevación del sistema: el panel de papel del tarifario despegado del muro."
+      }
+    ],
+    "motion": [
+      {
+        "name": "zone-dim",
+        "value": "220ms ease-out",
+        "purpose": "Al pasar el cursor por la retícula de zonas, las placas no señaladas bajan al 40% de opacidad."
+      },
+      {
+        "name": "tint-swap",
+        "value": "150ms ease",
+        "purpose": "Cambio de fondo y color en placas, filas del tarifario y enlaces de navegación."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Placa de acción",
+      "kind": "button",
+      "refersTo": "action-plate",
+      "description": "Placa roja de WhatsApp: el único botón primario del sitio, repetido en hero, panel de tarifas y cierre.",
+      "html": "<a class=\"ds-action-plate\" href=\"#\"><span class=\"ds-action-plate__copy\"><span class=\"ds-action-plate__title\">Escríbenos</span><span class=\"ds-action-plate__meta\">WhatsApp · 999 999 999</span></span><svg class=\"ds-action-plate__icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.5-4.5a8.4 8.4 0 1 1 15.5-4.4Z\"/><path d=\"M8.9 8.2c.2 2.7 2.2 4.7 4.9 5.2\"/></svg></a>",
+      "css": ".ds-action-plate { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: var(--color-rojo, #c42b1c); color: var(--color-papel, #f7f1e1); border: 3px solid var(--color-tinta, #16130f); padding: 14px 20px; text-decoration: none; font-family: Archivo, ui-sans-serif, sans-serif; transition: background-color 150ms ease; } .ds-action-plate:hover { background: var(--color-rojo-hondo, #9c1f13); } .ds-action-plate:focus-visible { outline: 3px solid var(--color-tinta, #16130f); outline-offset: 3px; } .ds-action-plate__title { display: block; font-family: 'Big Shoulders Display', Archivo, sans-serif; font-weight: 800; font-size: 27px; line-height: 1; text-transform: uppercase; letter-spacing: 0.03em; } .ds-action-plate__meta { display: block; margin-top: 4px; font-size: 10px; line-height: 1.4; text-transform: uppercase; letter-spacing: 0.18em; opacity: 0.85; } .ds-action-plate__icon { width: 32px; height: 32px; flex-shrink: 0; }"
+    },
+    {
+      "name": "Navegación de cabecera",
+      "kind": "nav",
+      "refersTo": "header-nav-link",
+      "description": "Banda de tinta fija con la marca en esmalte y cinco enlaces en versalitas espaciadas; en móvil se reemplaza por una hoja de papel desplegable.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-header__brand\" href=\"#\">GyM mSL</a><nav class=\"ds-header__nav\" aria-label=\"Navegación principal\"><a class=\"ds-header__link ds-header__link--active\" href=\"#\">Clases</a><a class=\"ds-header__link\" href=\"#\">Horario</a><a class=\"ds-header__link\" href=\"#\">Tarifas</a><a class=\"ds-header__link\" href=\"#\">Instalaciones</a><a class=\"ds-header__link\" href=\"#\">Contacto</a></nav></header>",
+      "css": ".ds-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; background: var(--color-tinta, #16130f); color: var(--color-papel, #f7f1e1); border-bottom: 3px solid var(--color-tinta, #16130f); padding: 12px 20px; font-family: Archivo, ui-sans-serif, sans-serif; } .ds-header__brand { font-family: 'Big Shoulders Display', Archivo, sans-serif; font-weight: 800; font-size: 27px; line-height: 1; text-transform: uppercase; letter-spacing: 0.14em; color: var(--color-esmalte, #efb51b); text-decoration: none; } .ds-header__nav { display: flex; align-items: center; gap: 28px; } .ds-header__link { font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.2em; color: rgba(247, 241, 225, 0.7); text-decoration: none; transition: color 150ms ease; } .ds-header__link:hover { color: var(--color-papel, #f7f1e1); } .ds-header__link--active { color: var(--color-esmalte, #efb51b); } .ds-header__link:focus-visible { outline: 3px solid var(--color-papel, #f7f1e1); outline-offset: 3px; }"
+    },
+    {
+      "name": "Panel de tarifario",
+      "kind": "card",
+      "refersTo": "tariff-panel",
+      "description": "Hoja de papel clavada en el muro: cabecera de tinta con la marca de demostración y tres filas de plan; la trimestral va rellena de rojo.",
+      "html": "<div class=\"ds-tariff\"><div class=\"ds-tariff__head\"><span>Tarifario</span><span class=\"ds-tariff__demo\">Cifras de demostración</span></div><a class=\"ds-tariff__row\" href=\"#\"><span class=\"ds-tariff__name\">Mensual<span class=\"ds-tariff__summary\">Sala completa y dos clases por semana.</span></span><span class=\"ds-tariff__figure\"><span class=\"ds-tariff__currency\">S/</span>80</span></a><a class=\"ds-tariff__row ds-tariff__row--featured\" href=\"#\"><span class=\"ds-tariff__name\">Trimestral<span class=\"ds-tariff__summary\">El más pedido. Congelas una semana si viajas.</span></span><span class=\"ds-tariff__figure\"><span class=\"ds-tariff__currency\">S/</span>210</span></a><a class=\"ds-tariff__row\" href=\"#\"><span class=\"ds-tariff__name\">Clase suelta<span class=\"ds-tariff__summary\">Pagas solo la clase a la que entras.</span></span><span class=\"ds-tariff__figure\"><span class=\"ds-tariff__currency\">S/</span>10</span></a></div>",
+      "css": ".ds-tariff { border: 3px solid var(--color-tinta, #16130f); background: var(--color-papel, #f7f1e1); color: var(--color-tinta, #16130f); box-shadow: 0 26px 44px -32px rgba(22, 19, 15, 0.9); font-family: Archivo, ui-sans-serif, sans-serif; } .ds-tariff__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: var(--color-tinta, #16130f); color: var(--color-papel, #f7f1e1); border-bottom: 3px solid var(--color-tinta, #16130f); padding: 8px 16px; font-size: 9px; text-transform: uppercase; letter-spacing: 0.22em; } .ds-tariff__demo { opacity: 0.6; } .ds-tariff__row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 16px; border-bottom: 3px solid var(--color-tinta, #16130f); color: inherit; text-decoration: none; transition: background-color 150ms ease; } .ds-tariff__row:last-child { border-bottom: 0; } .ds-tariff__row:hover { background: var(--color-papel-hondo, #e7dcc2); } .ds-tariff__row--featured { background: var(--color-rojo, #c42b1c); color: var(--color-papel, #f7f1e1); } .ds-tariff__row--featured:hover { background: var(--color-rojo-hondo, #9c1f13); } .ds-tariff__row:focus-visible { outline: 3px solid var(--color-tinta, #16130f); outline-offset: -3px; } .ds-tariff__name { font-family: 'Big Shoulders Display', Archivo, sans-serif; font-weight: 800; font-size: 27px; line-height: 1; text-transform: uppercase; letter-spacing: 0.02em; } .ds-tariff__summary { display: block; margin-top: 4px; font-family: Archivo, sans-serif; font-size: 10px; font-weight: 500; line-height: 1.4; text-transform: uppercase; letter-spacing: 0.14em; opacity: 0.8; } .ds-tariff__figure { flex-shrink: 0; font-family: 'Big Shoulders Display', Archivo, sans-serif; font-weight: 800; font-size: 42px; line-height: 1; font-variant-numeric: tabular-nums; } .ds-tariff__currency { font-family: Archivo, sans-serif; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.14em; opacity: 0.75; margin-right: 6px; }"
+    },
+    {
+      "name": "Fila de tarifario completo",
+      "kind": "custom",
+      "refersTo": "tariff-row-featured",
+      "description": "Etiqueta de canto a página completa: nombre y resumen a la izquierda, inclusiones al centro, cifra tabular a la derecha.",
+      "html": "<article class=\"ds-tariff-row\"><div class=\"ds-tariff-row__head\"><h3 class=\"ds-tariff-row__name\">Trimestral</h3><p class=\"ds-tariff-row__summary\">El más pedido. Congelas una semana si viajas.</p></div><ul class=\"ds-tariff-row__list\"><li><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 12.6 4.4 4.4L19 6.8\"/></svg>Todo lo del plan mensual</li><li><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 12.6 4.4 4.4L19 6.8\"/></svg>Tres meses corridos, sin renovación automática</li></ul><div class=\"ds-tariff-row__price\"><span>S/ 210</span><small>tres meses</small></div></article>",
+      "css": ".ds-tariff-row { display: grid; gap: 20px; background: var(--color-papel, #f7f1e1); color: var(--color-tinta, #16130f); border-bottom: 3px solid var(--color-tinta, #16130f); padding: 24px; font-family: Archivo, ui-sans-serif, sans-serif; grid-template-columns: 1fr; } @media (min-width: 768px) { .ds-tariff-row { grid-template-columns: 1fr 1.25fr auto; align-items: start; gap: 32px; } } .ds-tariff-row__name { margin: 0; font-family: 'Big Shoulders Display', Archivo, sans-serif; font-weight: 800; font-size: 34px; line-height: 1; text-transform: uppercase; letter-spacing: 0.02em; } .ds-tariff-row__summary { margin: 8px 0 0; font-size: 13px; line-height: 1.4; opacity: 0.7; } .ds-tariff-row__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 13px; line-height: 1.4; } .ds-tariff-row__list li { display: flex; gap: 8px; align-items: flex-start; } .ds-tariff-row__list svg { width: 14px; height: 14px; flex-shrink: 0; margin-top: 2px; color: var(--color-azul, #1c3f6e); } .ds-tariff-row__price { display: flex; align-items: baseline; gap: 8px; font-family: 'Big Shoulders Display', Archivo, sans-serif; font-weight: 800; font-size: 52px; line-height: 1; font-variant-numeric: tabular-nums; } .ds-tariff-row__price small { font-family: Archivo, sans-serif; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.18em; opacity: 0.6; }"
+    },
+    {
+      "name": "Placa de zona",
+      "kind": "card",
+      "refersTo": "tariff-panel",
+      "description": "Lámina pintada de una sala dentro de un marco de tinta, rotulada como equipamiento; las placas hermanas se atenúan al pasar el cursor.",
+      "html": "<figure class=\"ds-zone\"><div class=\"ds-zone__frame\"><svg viewBox=\"0 0 420 320\" aria-hidden=\"true\"><rect width=\"420\" height=\"320\" fill=\"#efb51b\"/><rect y=\"252\" width=\"420\" height=\"68\" fill=\"#e7dcc2\"/><path d=\"M0 252h420\" stroke=\"#16130f\" stroke-width=\"8\"/><rect x=\"292\" y=\"34\" width=\"96\" height=\"96\" fill=\"#f7f1e1\" stroke=\"#16130f\" stroke-width=\"7\"/><path d=\"M340 34v96M292 82h96\" stroke=\"#16130f\" stroke-width=\"6\"/><rect x=\"48\" y=\"96\" width=\"14\" height=\"156\" fill=\"#16130f\"/><rect x=\"176\" y=\"96\" width=\"14\" height=\"156\" fill=\"#16130f\"/><rect x=\"48\" y=\"96\" width=\"142\" height=\"13\" fill=\"#16130f\"/><path d=\"M26 152h186\" stroke=\"#16130f\" stroke-width=\"9\" stroke-linecap=\"round\"/><rect x=\"26\" y=\"124\" width=\"18\" height=\"56\" fill=\"#1c3f6e\" stroke=\"#16130f\" stroke-width=\"5\"/><rect x=\"194\" y=\"124\" width=\"18\" height=\"56\" fill=\"#1c3f6e\" stroke=\"#16130f\" stroke-width=\"5\"/><rect x=\"212\" y=\"204\" width=\"138\" height=\"16\" fill=\"#1c3f6e\" stroke=\"#16130f\" stroke-width=\"6\"/><path d=\"M226 220v32M336 220v32\" stroke=\"#16130f\" stroke-width=\"8\" stroke-linecap=\"round\"/></svg></div><figcaption class=\"ds-zone__caption\"><span class=\"ds-zone__label\">Sala 1 · Musculación</span><span class=\"ds-zone__detail\">Rack, banco y mancuernas de 2 a 30 kg.</span></figcaption></figure>",
+      "css": ".ds-zone { margin: 0; border: 3px solid rgba(247, 241, 225, 0.25); background: #211c15; padding: 8px; font-family: Archivo, ui-sans-serif, sans-serif; transition: opacity 220ms ease-out; } .ds-zone:hover { opacity: 1; } .ds-zone__frame { border: 2px solid rgba(247, 241, 225, 0.15); } .ds-zone__frame svg { display: block; width: 100%; height: auto; } .ds-zone__caption { padding: 10px 4px 4px; } .ds-zone__label { display: block; font-family: 'Big Shoulders Display', Archivo, sans-serif; font-weight: 700; font-size: 20px; line-height: 1; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-papel, #f7f1e1); } .ds-zone__detail { display: block; margin-top: 6px; font-size: 11px; line-height: 1.35; color: rgba(247, 241, 225, 0.6); }"
+    },
+    {
+      "name": "Banda de horario",
+      "kind": "custom",
+      "refersTo": "tariff-panel-head",
+      "description": "Horario medido sobre un eje de 6:00 a 22:00: tramos cerrados rayados, clases en azul y una línea roja con la hora actual.",
+      "html": "<div class=\"ds-band\"><div class=\"ds-band__head\"><span class=\"ds-band__day\">Lunes a viernes</span><span class=\"ds-band__range\">06:00–22:00</span></div><div class=\"ds-band__body\"><div class=\"ds-band__track\"><span class=\"ds-band__closed\" style=\"right:0;width:37.5%\"></span><span class=\"ds-band__class\" style=\"left:0;width:6.25%\"></span><span class=\"ds-band__class\" style=\"left:81.25%;width:6.25%\"></span><span class=\"ds-band__class\" style=\"left:87.5%;width:6.25%\"></span><span class=\"ds-band__now\" style=\"left:62%\"></span></div><ul class=\"ds-band__list\"><li><span class=\"ds-band__time\">06:00–07:00</span><span class=\"ds-band__title\">Funcional</span><span class=\"ds-band__room\">Sala 2</span></li><li><span class=\"ds-band__time\">19:00–20:00</span><span class=\"ds-band__title\">Spinning</span><span class=\"ds-band__room\">Sala 1</span></li><li><span class=\"ds-band__time\">20:00–21:00</span><span class=\"ds-band__title\">Baile</span><span class=\"ds-band__room\">Sala 2</span></li></ul></div></div>",
+      "css": ".ds-band { border: 3px solid var(--color-tinta, #16130f); font-family: Archivo, ui-sans-serif, sans-serif; } .ds-band__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--color-tinta, #16130f); color: var(--color-papel, #f7f1e1); border-bottom: 3px solid var(--color-tinta, #16130f); padding: 8px 16px; } .ds-band__day { font-family: 'Big Shoulders Display', Archivo, sans-serif; font-weight: 700; font-size: 20px; line-height: 1; text-transform: uppercase; letter-spacing: 0.04em; } .ds-band__range { font-size: 10px; text-transform: uppercase; letter-spacing: 0.16em; opacity: 0.7; font-variant-numeric: tabular-nums; } .ds-band__body { padding: 16px; background: var(--color-papel, #f7f1e1); } .ds-band__track { position: relative; height: 36px; border: 2px solid rgba(22, 19, 15, 0.3); background: var(--color-papel-hondo, #e7dcc2); overflow: hidden; } .ds-band__closed { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(45deg, rgba(22, 19, 15, 0.14) 0 4px, transparent 4px 8px); } .ds-band__class { position: absolute; top: 0; bottom: 0; background: rgba(28, 63, 110, 0.85); } .ds-band__now { position: absolute; top: -4px; bottom: -4px; width: 3px; background: var(--color-rojo, #c42b1c); } .ds-band__list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; } .ds-band__list li { display: flex; align-items: baseline; gap: 12px; border-bottom: 1px solid rgba(22, 19, 15, 0.15); padding-bottom: 8px; font-size: 13px; } .ds-band__time { width: 92px; flex-shrink: 0; font-family: 'Big Shoulders Display', Archivo, sans-serif; font-size: 18px; line-height: 1; font-variant-numeric: tabular-nums; } .ds-band__title { flex: 1; } .ds-band__room { font-size: 9px; text-transform: uppercase; letter-spacing: 0.14em; opacity: 0.7; }"
+    },
+    {
+      "name": "Ficha de no-cobro",
+      "kind": "chip",
+      "refersTo": "rule-chip",
+      "description": "Lista de conceptos que el gimnasio no cobra; rectángulos sin relleno, nunca interactivos ni con color de acento.",
+      "html": "<ul class=\"ds-chips\"><li class=\"ds-chip\">Matrícula</li><li class=\"ds-chip\">Inscripción</li><li class=\"ds-chip\">Permanencia mínima</li><li class=\"ds-chip\">La primera visita</li></ul>",
+      "css": ".ds-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-family: Archivo, ui-sans-serif, sans-serif; } .ds-chip { border: 2px solid rgba(22, 19, 15, 0.25); padding: 4px 10px; font-size: 10px; font-weight: 500; line-height: 1.4; text-transform: uppercase; letter-spacing: 0.14em; color: rgba(22, 19, 15, 0.75); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "El letrero de bodega",
+    "overview": "La página no imita un sitio de gimnasio: es un muro pintado a mano y el tarifario es la obra. La composición se lee como rotulación popular peruana — fondo de esmalte a sangre, tinta negra de borde entero, papel pegado encima y una sola fila de rojo señal donde está el precio que conviene. La densidad es alta y ordenada, de cartel de esquina: pocos elementos, cada uno grande, nada decorativo que no diga un dato.\n\nEl material es opaco y plano. No hay vidrio, degradados ni luces; la profundidad sale de bandas de color alternadas y de las reglas de tinta que separan secciones. La fotografía de gimnasio está ausente por decisión: las salas se dibujan como láminas planas dentro del mismo mundo y se rotulan como ilustración, no como foto.\n\nLa autoridad del sistema viene de la transparencia, no del músculo. La fila roja no grita «oferta»: marca el plan que más conviene porque cuesta menos por mes. La única acción importante, WhatsApp, repite la misma placa roja en los tres puntos donde alguien puede decidir. El canon de la categoría —hero oscuro, foto de atleta, acento lima y tres tarjetas de plan— es la referencia que este sistema rechaza.",
+    "keyCharacteristics": [
+      "Esmalte amarillo a sangre como suelo de toda la página.",
+      "Tinta negra de 3px como estructura, no como adorno.",
+      "Una sola fila roja: el plan trimestral.",
+      "Papel como material de los paneles; azul profundo como banda de cierre.",
+      "Display condensada en mayúsculas y cifras tabulares a escala de cartel.",
+      "Estado «abierto ahora» calculado contra el horario publicado."
+    ],
+    "rules": [
+      { "name": "The Two-Ink Rule", "body": "Solo tinta y papel cargan texto; el rojo y el azul son superficies o marcas, nunca color de párrafo.", "section": "colors" },
+      { "name": "The Rare Red Rule", "body": "El rojo aparece en una sola fila del tarifario y en las placas de WhatsApp. Cualquier otro uso lo convierte en decoración y pierde su función de señal.", "section": "colors" },
+      { "name": "The Poster Caps Rule", "body": "La display siempre va en mayúsculas; no existe display en caja baja ni en cursiva.", "section": "typography" },
+      { "name": "The Tabular Price Rule", "body": "Toda cifra se compone con numerales tabulares para que los precios se alineen de fila a fila, aunque cambie el número de dígitos.", "section": "typography" },
+      { "name": "The Pinned Paper Rule", "body": "Si una superficie necesita sombra para leerse, no es papel: es una placa, y las placas van planas con borde de tinta.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do dejar que el esmalte ocupe la superficie a sangre; los paneles se apoyan encima como papel o banda de tinta.",
+      "Do componer cada precio a escala de cartel con numerales tabulares y el prefijo S/ pequeño.",
+      "Do cerrar cada panel con 3px de tinta y usar la misma regla para dividir filas.",
+      "Do reservar el rojo para la fila trimestral y las placas de WhatsApp.",
+      "Do rotular las cifras, horarios, dirección y teléfono de demostración junto al dato que califican.",
+      "Do calcular el estado abierto/cerrado contra el horario publicado en cada render.",
+      "Do dibujar los iconos como SVG de trazo 2px."
+    ],
+    "donts": [
+      "Don't reconstruir el canon de la categoría: hero oscuro, foto de atleta, acento lima y tres tarjetas de plan.",
+      "Don't introducir un tercer acento; el mundo tiene esmalte, tinta, rojo y azul, y nada más.",
+      "Don't redondear esquinas, usar píldoras ni aplicar vidrio o desenfoque.",
+      "Don't usar sombras duras desplazadas; la única sombra es la elevación suave del papel.",
+      "Don't sustituir iconos por glifos Unicode o emoji.",
+      "Don't componer texto corrido en la display ni titulares en Archivo.",
+      "Don't publicar una cifra de demostración sin su marca de demostración visible."
+    ]
+  }
+}
