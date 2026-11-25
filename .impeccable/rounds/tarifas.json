@@ -1,0 +1,46 @@
+{
+  "title": "Elige la estructura de la página de tarifas",
+  "question": "El sorteo puso «El muro de tres puertas» como primera carta. Quédate con ella, toma otra o vuelve a tirar.",
+  "steer": true,
+  "reroll": { "registers": ["safer", "bolder"] },
+  "buildPath": { "value": "code", "toggle": false },
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "El muro de tres puertas",
+      "kicker": "THE ROLL",
+      "lineage": "fachada de bodega con tres puertas pintadas",
+      "thesis": "El tarifario es la entrada: tres puertas, una por plan, y se abre la que puedes pagar.",
+      "palette": ["#efb51b", "#16130f", "#c42b1c", "#f7f1e1"],
+      "materials": ["esmalte", "tinta", "placa esmaltada"],
+      "viewport": "Muro amarillo a sangre con tres puertas de altura completa; la trimestral está abierta y deja ver la sala; cada puerta lleva su precio en la placa y su acción en el picaporte.",
+      "risk": "Si las tres puertas se igualan, vuelve a ser una fila de tarjetas con bisagras.",
+      "html": ".impeccable/mocks/decision/assigned.html"
+    },
+    {
+      "id": "dealt-ledger",
+      "kind": "dealt",
+      "label": "El libro de cuentas",
+      "lineage": "libro de cuentas de mostrador",
+      "thesis": "El precio se lee como una cuenta abierta: tres renglones, cinco notas al margen y ningún cobro escondido.",
+      "palette": ["#f7f1e1", "#16130f", "#c42b1c", "#1c3f6e"],
+      "materials": ["papel rayado", "tinta", "sello"],
+      "viewport": "Doble página de papel rayado sobre el muro; tres renglones de plan con columnas de contenido y precio, y las cinco dudas como notas rojas al margen.",
+      "risk": "La retícula contable puede leerse como factura y no como letrero.",
+      "html": ".impeccable/mocks/decision/dealt-ledger.html"
+    },
+    {
+      "id": "dealt-tags",
+      "kind": "dealt",
+      "label": "El abanico de tarjetas colgantes",
+      "lineage": "tarjetas de precio colgadas en una ferretería",
+      "thesis": "Cada plan es una tarjeta colgada a distinta altura: se comparan de un vistazo y se desprenden para pedir.",
+      "palette": ["#efb51b", "#16130f", "#c42b1c", "#f7f1e1"],
+      "materials": ["cartón", "cordel", "ojal"],
+      "viewport": "Un riel de tinta cruza el muro; tres tarjetas grandes cuelgan a distintas alturas, con el precio perforado y el contenido escrito a mano; las dudas van en una hoja al pie.",
+      "risk": "Si las tarjetas se alinean y se igualan, el abanico se vuelve una fila de precios.",
+      "html": ".impeccable/mocks/decision/dealt-tags.html"
+    }
+  ]
+}

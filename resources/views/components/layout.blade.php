@@ -12,7 +12,7 @@
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="min-h-screen">
+    <body class="flex min-h-screen flex-col">
         <a
             href="#contenido"
             class="sr-only bg-tinta px-4 py-3 text-sm font-semibold text-papel focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50"
@@ -80,7 +80,7 @@
             </div>
         </header>
 
-        <main id="contenido">
+        <main id="contenido" class="flex-1">
             {{ $slot }}
         </main>
 

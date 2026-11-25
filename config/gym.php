@@ -53,6 +53,8 @@ return [
             'name' => 'Mensual',
             'price' => 80,
             'unit' => 'al mes',
+            'plate' => 'Sala 1 · Musculación',
+            'cta' => 'Pedir este plan',
             'summary' => 'Sala completa y dos clases por semana.',
             'includes' => [
                 'Sala de musculación sin límite de horario',
@@ -66,6 +68,8 @@ return [
             'name' => 'Trimestral',
             'price' => 210,
             'unit' => 'tres meses',
+            'plate' => 'La más pedida · Congelas una semana',
+            'cta' => 'Pedir este plan',
             'summary' => 'El más pedido. Congelas una semana si viajas.',
             'includes' => [
                 'Todo lo del plan mensual',
@@ -79,6 +83,8 @@ return [
             'name' => 'Clase suelta',
             'price' => 10,
             'unit' => 'por clase',
+            'plate' => 'Funcional · Spinning · Baile',
+            'cta' => 'Reservar clase',
             'summary' => 'Pagas solo la clase a la que entras.',
             'includes' => [
                 'Funcional, spinning o baile',
@@ -128,5 +134,28 @@ return [
         'Inscripción',
         'Permanencia mínima',
         'La primera visita',
+    ],
+
+    'price_notes' => [
+        [
+            'title' => 'Matrícula e inscripción',
+            'body' => 'No se cobran. Si un cobro no aparece en esta página, no existe.',
+        ],
+        [
+            'title' => 'Congelar o cambiar de plan',
+            'body' => 'Puedes congelar una semana al año y cambiar de plan al terminar el período pagado.',
+        ],
+        [
+            'title' => 'Clase suelta',
+            'body' => 'S/ 10 por clase, sin inscripción. La primera visita al gimnasio es gratis.',
+        ],
+        [
+            'title' => 'Formas de pago',
+            'body' => 'Yape, efectivo o tarjeta en el local.',
+        ],
+        [
+            'title' => 'Si faltas o llegas tarde',
+            'body' => 'Si avisas, la clase suelta no se cobra. No hay reposiciones de clases grupales.',
+        ],
     ],
 ];

@@ -1,4 +1,4 @@
 {{-- 09 · Prueba gratis / primera visita --}}
 <x-layout title="Prueba gratis">
-    <x-page title="Prueba gratis" eyebrow="09" />
+    <x-page title="Prueba gratis" />
 </x-layout>
