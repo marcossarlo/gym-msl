@@ -32,7 +32,7 @@
                         id="plan-{{ $plan['slug'] }}"
                         aria-labelledby="plan-name-{{ $plan['slug'] }}"
                         @class([
-                            'relative flex flex-col border-[6px] border-tinta p-5 lg:h-[540px]',
+                            'relative flex flex-col border-[6px] border-tinta p-5 lg:h-[clamp(460px,60vh,540px)]',
                             'bg-tinta text-papel' => $isMensual,
                             'bg-rojo text-papel' => $isFeatured,
                             'bg-papel text-tinta' => $isSuelta,
