@@ -1,0 +1,46 @@
+{
+  "title": "Elige la estructura de la página de clases",
+  "question": "El sorteo puso «El libro de clases» como primera carta. Quédate con ella, toma otra o vuelve a tirar.",
+  "steer": true,
+  "reroll": { "registers": ["safer", "bolder"] },
+  "buildPath": { "value": "code", "toggle": true },
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "El libro de clases",
+      "kicker": "THE ROLL",
+      "lineage": "libro de cuentas de mostrador, abierto sobre el muro",
+      "thesis": "El catálogo se lee como un libro abierto: cuatro renglones de clase a la izquierda y la semana a la derecha.",
+      "palette": ["#f7f1e1", "#16130f", "#c42b1c", "#efb51b"],
+      "materials": ["papel rayado", "tinta", "sello"],
+      "viewport": "Un libro de papel abierto sobre el muro amarillo: a la izquierda, cuatro renglones de clase con su horario y su pestaña de WhatsApp; a la derecha, la semana y la nota de primera visita.",
+      "risk": "Si las filas se vuelven una tabla de factura, el libro pierde el mundo y se lee como administración.",
+      "html": ".impeccable/mocks/decision/classes-libro.html"
+    },
+    {
+      "id": "dealt-programa",
+      "kind": "dealt",
+      "label": "El programa de mano",
+      "lineage": "programa de mano doblado y prendido con chinches",
+      "thesis": "Cada clase es un panel del programa: se despliega, se lee de corrido y se desprende el talón para reservar.",
+      "palette": ["#f7f1e1", "#16130f", "#c42b1c", "#1c3f6e"],
+      "materials": ["papel doblado", "perforación", "tinta"],
+      "viewport": "Un programa de mano desplegado y prendido con dos chinches: cuatro paneles, uno por clase, cada uno con su horario y su talón para reservar; la semana al pie.",
+      "risk": "Si los paneles se igualan a tarjetas, el programa se vuelve una fila de features.",
+      "html": ".impeccable/mocks/decision/classes-programa.html"
+    },
+    {
+      "id": "dealt-ganchos",
+      "kind": "dealt",
+      "label": "La pared de ganchos",
+      "lineage": "tarjetas de clase colgadas de ganchos en la pared",
+      "thesis": "Cuatro clases cuelgan a distintas alturas: se comparan de un vistazo y se desprenden para reservar.",
+      "palette": ["#efb51b", "#16130f", "#c42b1c", "#f7f1e1"],
+      "materials": ["cartón", "cordel", "ojal"],
+      "viewport": "Un riel de tinta cruza el muro; cuatro tarjetas de clase cuelgan de ganchos a distintas alturas, con su horario y su pestaña roja; la semana en una franja al pie.",
+      "risk": "Si las tarjetas se alinean y se igualan, el muro se vuelve una fila de cards.",
+      "html": ".impeccable/mocks/decision/classes-ganchos.html"
+    }
+  ]
+}

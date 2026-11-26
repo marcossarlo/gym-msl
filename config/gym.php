@@ -95,6 +95,57 @@ return [
         ],
     ],
 
+    'classes' => [
+        [
+            'slug' => 'musculacion',
+            'name' => 'Musculación libre',
+            'room' => 'Sala 1',
+            'duration' => 'Todo el horario',
+            'summary' => 'Rutina inicial con un entrenador y mancuernas de 2 a 30 kg. Entras cuando puedes.',
+            'work' => 'Fuerza, técnica y rutina.',
+            'who' => 'Para empezar o retomar.',
+            'when' => ['L–V 6:00–22:00', 'S 7:00–14:00'],
+            'bring' => 'Ropa cómoda, agua y una toalla.',
+            'message' => 'Hola, quiero coordinar mi primera visita a musculación en GyM mSL.',
+        ],
+        [
+            'slug' => 'funcional',
+            'name' => 'Funcional',
+            'room' => 'Sala 2',
+            'duration' => '60 min',
+            'summary' => 'Kettlebells, balones y colchonetas. Cuerpo completo con opciones suaves.',
+            'work' => 'Fuerza, movilidad y core.',
+            'who' => 'Para empezar o retomar.',
+            'when' => ['L–V 6:00', 'S 8:00'],
+            'bring' => 'Ropa cómoda, agua y una toalla.',
+            'message' => 'Hola, quiero reservar la clase de funcional en GyM mSL.',
+        ],
+        [
+            'slug' => 'spinning',
+            'name' => 'Spinning',
+            'room' => 'Sala 1',
+            'duration' => '60 min',
+            'summary' => 'Bicicleta fija y ritmo. Una hora para moverte sin pensar en la rutina.',
+            'work' => 'Cardio, ritmo y piernas.',
+            'who' => 'Para sumar cardio sin impacto.',
+            'when' => ['L–V 19:00', 'S 9:00'],
+            'bring' => 'Ropa cómoda, agua y una toalla. La bicicleta la pone el gimnasio.',
+            'message' => 'Hola, quiero reservar la clase de spinning en GyM mSL.',
+        ],
+        [
+            'slug' => 'baile',
+            'name' => 'Baile',
+            'room' => 'Sala 2',
+            'duration' => '60 min',
+            'summary' => 'Coreografía sencilla y cardio. No necesitas experiencia previa.',
+            'work' => 'Cardio, coordinación y core.',
+            'who' => 'Para moverte y soltar el día.',
+            'when' => ['L–V 20:00'],
+            'bring' => 'Ropa cómoda, agua y una toalla.',
+            'message' => 'Hola, quiero reservar la clase de baile en GyM mSL.',
+        ],
+    ],
+
     'zones' => [
         [
             'scene' => 'musculacion',
@@ -120,7 +171,7 @@ return [
             ['start' => '20:00', 'end' => '21:00', 'title' => 'Baile', 'room' => 'Sala 2'],
         ],
         'saturday' => [
-            ['start' => '08:00', 'end' => '09:00', 'title' => 'Funcional en grupo', 'room' => 'Sala 2'],
+            ['start' => '08:00', 'end' => '09:00', 'title' => 'Funcional', 'room' => 'Sala 2'],
             ['start' => '09:00', 'end' => '10:00', 'title' => 'Spinning', 'room' => 'Sala 1'],
         ],
         'always' => [
