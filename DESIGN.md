@@ -243,8 +243,13 @@ Todo es rectángulo. El radio de esquina es cero en placas, paneles, filas y bot
 - **Border:** 3px de tinta; las figuras sobre fondo oscuro usan 3px de papel al 25%.
 - **Internal Padding:** 16–24px; las filas del tarifario usan 12–16px vertical para mantener densidad de cartel.
 
+### Logo
+- **Mark:** placa roja de 40px (arte de 48) con borde de tinta de 3px y una «M» de papel a trazo grueso. Vive en `images/logo-mark.svg`.
+- **Lockup:** el mark más «GyM mSL» en display 27px, esmalte sobre tinta, tracking 0.14em; la ciudad no forma parte del lockup.
+- **Favicon:** el mismo mark como `image/svg+xml`; el `.ico` queda de respaldo.
+
 ### Navigation
-- Banda de tinta fija de 72px con la marca en esmalte (display 27px, 0.14em de tracking) y enlaces de 10px en mayúsculas con 0.2em. El enlace activo va en esmalte; el resto en papel al 70% con transición a papel pleno.
+- Banda de tinta fija de 58px con el lockup de la marca —placa roja de 40px y «GyM mSL» en esmalte a 27px, 0.14em— y enlaces de 10px en mayúsculas con 0.2em. El enlace activo va en esmalte; el resto en papel al 70% con transición a papel pleno.
 - En móvil, un `<details>` nativo abre una hoja de papel con las nueve rutas, fila activa en tinta y esmalte.
 
 ### Signature Components
@@ -261,6 +266,7 @@ Todo es rectángulo. El radio de esquina es cero en placas, paneles, filas y bot
 
 ### Do:
 - **Do** dejar que el esmalte ocupe la superficie a sangre; los paneles se apoyan encima como papel o banda de tinta.
+- **Do** usar el lockup de la marca en cabecera y pie; el logo no lleva la ciudad.
 - **Do** enmarcar las fotos de las salas con la regla del panel y recortarlas a 4:3.
 - **Do** componer cada precio a escala de cartel con numerales tabulares y el prefijo `S/` pequeño.
 - **Do** cerrar cada panel con 3px de tinta y usar la misma regla para dividir filas.
@@ -278,3 +284,4 @@ Todo es rectángulo. El radio de esquina es cero en placas, paneles, filas y bot
 - **Don't** componer texto corrido en la display ni titulares en Archivo.
 - **Don't** publicar una cifra de demostración sin su marca de demostración visible.
 - **Don't** usar fotos con texto, marcas de agua o resultados.
+- **Don't** agregar «Huancayo» al lockup de la marca.

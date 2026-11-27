@@ -9,6 +9,7 @@
         <title>{{ $title ? $title.' · '.config('gym.name') : config('gym.name').' · Gimnasio de barrio en Huancayo' }}</title>
         <meta name="description" content="{{ config('gym.description') }}">
         <meta name="theme-color" content="#16130f">
+        <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo-mark.svg') }}">
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
@@ -22,11 +23,11 @@
 
         <header class="on-dark sticky top-0 z-40 border-b-[3px] border-tinta bg-tinta text-papel">
             <div class="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-5 py-3">
-                <a href="{{ route('home') }}" class="flex items-baseline gap-2.5" aria-label="{{ config('gym.name') }}, inicio">
+                <a href="{{ route('home') }}" class="flex items-center gap-2.5" aria-label="{{ config('gym.name') }}, inicio">
+                    <x-logo class="h-10 w-10" />
                     <span class="font-display text-[27px] font-extrabold uppercase leading-none tracking-[0.14em] text-esmalte">
                         GyM mSL
                     </span>
-                    <span class="hidden text-[10px] uppercase tracking-[0.22em] text-papel/70 sm:inline">Huancayo</span>
                 </a>
 
                 <nav class="hidden items-center gap-7 text-[10px] font-medium uppercase tracking-[0.2em] lg:flex" aria-label="Navegación principal">
@@ -88,9 +89,12 @@
             <div class="mx-auto max-w-[1200px] px-5 py-12">
                 <div class="grid gap-10 md:grid-cols-[1.1fr_1fr_1.1fr]">
                     <div>
-                        <p class="font-display text-3xl font-extrabold uppercase leading-none tracking-[0.14em] text-esmalte">
-                            GyM mSL
-                        </p>
+                        <div class="flex items-center gap-3">
+                            <x-logo class="h-10 w-10" />
+                            <p class="font-display text-3xl font-extrabold uppercase leading-none tracking-[0.14em] text-esmalte">
+                                GyM mSL
+                            </p>
+                        </div>
                         <p class="mt-3 text-sm text-papel/70">{{ config('gym.address') }}</p>
                         <p class="mt-3 text-sm text-papel/70">
                             L–V 6:00–22:00<br>
