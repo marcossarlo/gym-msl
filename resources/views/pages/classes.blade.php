@@ -12,7 +12,7 @@
         ],
         [
             'title' => 'Llegas 10 minutos antes',
-            'body' => 'Te mostramos la sala, el vestuario y dónde dejar tus cosas. No hay papeleo.',
+            'body' => 'Te mostramos la sala, el vestuario y dónde dejar tus cosas. No hay inscripción ni matrícula.',
         ],
         [
             'title' => 'Pruebas la clase',
@@ -32,7 +32,7 @@
     <section class="border-b-[3px] border-tinta">
         <div class="mx-auto max-w-[1200px] px-5 pb-10 pt-10">
             <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 border-b-[3px] border-tinta pb-5">
-                <h1 class="font-display text-[clamp(2.8rem,6vw,4.75rem)] font-extrabold uppercase leading-[0.86] tracking-[-0.01em]">
+                <h1 class="font-display text-[clamp(2.8rem,4.4vw,3.5rem)] font-extrabold uppercase leading-[0.86] tracking-[-0.01em]">
                     El programa<br>de la semana.
                 </h1>
 
@@ -64,7 +64,7 @@
                                     {{ $class['room'] }} · {{ $class['duration'] }}
                                 </p>
 
-                                <h3 class="mt-1 font-display text-[clamp(1.9rem,2.6vw,2.125rem)] font-extrabold uppercase leading-[0.9]">
+                                <h3 class="mt-1 font-display text-[clamp(1.9rem,2.6vw,2.25rem)] font-extrabold uppercase leading-[0.9]">
                                     {{ $class['name'] }}
                                 </h3>
 
