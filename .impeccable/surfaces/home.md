@@ -29,7 +29,7 @@ Incorporado de las descartadas: etiqueta de canto (plan rotulado como caja: nomb
 
 - Nombre definitivo de la marca (hoy «GyM mSL», provisional).
 - Número de WhatsApp real y dirección real.
-- La prueba visual de la sala: sin fotografía disponible, se resuelve con una lámina pintada en SVG dentro del mismo mundo, rotulada como ilustración y no como foto.
+- La prueba visual de la sala: fotografías de las salas enmarcadas en tinta, recortadas a 4:3, dentro del mismo mundo.
 
 ## Direction contract
 
@@ -39,7 +39,7 @@ OWN-WORLD: Superficie de esmalte amarillo #EFB51B con tinta #16130F; rojo señal
 
 STORY: El visitante entiende en cinco segundos cuánto cuesta y qué hay dentro, cree que no hay letra chica, y escribe por WhatsApp o memoriza la dirección para ir.
 
-FIRST VIEWPORT: Banda negra de 72px con la marca y la navegación; muro amarillo a sangre con el titular a 104px en dos líneas a la izquierda; debajo, panel de papel con tres filas de tarifario y la trimestral rellena de rojo; a la derecha, lámina de la sala en marco de tinta con su rótulo y la placa roja de WhatsApp; franja inferior con el horario y el estado abierto/cerrado.
+FIRST VIEWPORT: Banda negra de 72px con la marca y la navegación; muro amarillo a sangre con el titular a 104px en dos líneas a la izquierda; debajo, panel de papel con tres filas de tarifario y la trimestral rellena de rojo; a la derecha, fotografía de la sala en marco de tinta con su rótulo y la placa roja de WhatsApp; franja inferior con el horario y el estado abierto/cerrado.
 
 FORM: candidata 4 de 7 de la lista derivada (letrero pintado a mano); seed:9040a321a1032f01.
 

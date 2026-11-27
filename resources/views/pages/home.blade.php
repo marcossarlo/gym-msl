@@ -69,6 +69,7 @@
                 </p>
 
                 <a
+                    id="hero-cta-mobile"
                     href="{{ $whatsappUrl }}"
                     class="mt-6 flex items-center justify-between gap-4 border-[3px] border-tinta bg-rojo px-5 py-3.5 text-papel transition-colors hover:bg-rojo-hondo lg:hidden"
                 >
@@ -130,15 +131,24 @@
             <div class="lg:col-span-5">
                 <figure class="border-[3px] border-tinta bg-tinta p-2.5">
                     <div class="border-[3px] border-tinta">
-                        <x-illustration scene="musculacion" />
+                        <img
+                            src="{{ asset(config('gym.zones.0.photo')) }}"
+                            alt="{{ config('gym.zones.0.alt') }}"
+                            width="1600"
+                            height="1200"
+                            loading="eager"
+                            fetchpriority="high"
+                            decoding="async"
+                            class="block aspect-[4/3] w-full object-cover"
+                        >
                     </div>
-                    <figcaption class="mt-2.5 flex items-baseline justify-between gap-3 px-0.5">
+                    <figcaption class="mt-2.5 px-0.5">
                         <span class="font-display text-lg font-bold uppercase leading-none tracking-[0.06em] text-papel">Sala 1 · Musculación</span>
-                        <span class="text-[9px] uppercase tracking-[0.18em] text-papel/60">Ilustración</span>
                     </figcaption>
                 </figure>
 
                 <a
+                    id="hero-cta"
                     href="{{ $whatsappUrl }}"
                     class="mt-4 hidden items-center justify-between gap-4 border-[3px] border-tinta bg-rojo px-5 py-4 text-papel transition-colors hover:bg-rojo-hondo lg:flex"
                 >
@@ -180,7 +190,15 @@
             <div class="zone-grid mt-8 grid gap-4 sm:grid-cols-3">
                 @foreach (config('gym.zones') as $zone)
                     <figure class="zone border-[3px] border-papel/25 bg-[#211c15] p-2">
-                        <x-illustration :scene="$zone['scene']" class="border-2 border-papel/15" />
+                        <img
+                            src="{{ asset($zone['photo']) }}"
+                            alt="{{ $zone['alt'] }}"
+                            width="1600"
+                            height="1200"
+                            loading="eager"
+                            decoding="async"
+                            class="block aspect-[4/3] w-full border-2 border-papel/15 object-cover"
+                        >
                         <figcaption class="px-1 pb-1 pt-2.5">
                             <span class="block font-display text-xl font-bold uppercase leading-none tracking-[0.05em]">
                                 {{ $zone['label'] }}

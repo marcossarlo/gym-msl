@@ -17,23 +17,23 @@ Quien quiere ver la sala antes de ir y el socio que confirma qué hay en cada zo
 
 ## Proof and content
 
-Las tres zonas (musculación, funcional y entrada) con sus ilustraciones planas rotuladas como ilustración, el equipo de cada una, la cuota única, la dirección y la reja abierta hasta el cierre. No hay fotos de stock, salas premium, suplementos a la venta ni contratos anuales que mostrar.
+Las tres zonas (musculación, funcional y entrada) con sus fotografías enmarcadas en tinta, el equipo de cada una, la cuota única, la dirección y la reja abierta hasta el cierre. No hay salas premium, suplementos a la venta ni contratos anuales que mostrar.
 
 ## Chosen direction
 
-**El recorrido de la sala** — la página es un recorrido por las tres zonas: cada una ocupa una placa grande, alternando ilustración y texto, con su rótulo estarcido y su lista de equipo. Cierra con la cuota única y la primera visita.
+**El recorrido de la sala** — la página es un recorrido por las tres zonas: cada una ocupa una placa grande, alternando fotografía y texto, con su rótulo estarcido y su lista de equipo. Cierra con la cuota única y la primera visita.
 
 ## Unresolved
 
 - WhatsApp y dirección reales.
-- Las ilustraciones son dibujos de demostración, no fotografías del local.
+- Las fotografías son material de demostración.
 - El equipo listado es el que declara el config; no se agregan máquinas no confirmadas.
 
 ## Direction contract
 
-THESIS: La página de instalaciones es el recorrido de la sala: tres placas grandes, una por zona, y la cuota única como argumento; se niega la galería de fotos de stock.
+THESIS: La página de instalaciones es el recorrido de la sala: tres placas grandes, una por zona, y la cuota única como argumento; se niega la galería de fotos sin contexto.
 
-OWN-WORLD: Esmalte #EFB51B en la cabecera; tinta #16130F para la banda de las zonas; papel #F7F1E1 y #211C15 para las placas; esmalte en los checks y rojo solo en las placas de WhatsApp. Ilustraciones planas rotuladas «Ilustración», sin fotografías.
+OWN-WORLD: Esmalte #EFB51B en la cabecera; tinta #16130F para la banda de las zonas; papel #F7F1E1 y #211C15 para las placas; esmalte en los checks y rojo solo en las placas de WhatsApp. Fotografías de las salas enmarcadas en tinta, sin rótulo de ilustración.
 
 STORY: El visitante entiende qué hay en cada sala, que todo entra en una cuota y cómo llegar; y escribe para reservar su primera visita.
 

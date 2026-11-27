@@ -116,8 +116,7 @@
                     <div>
                         <p class="text-[10px] uppercase tracking-[0.24em] text-papel/60">Sitio de demostración</p>
                         <p class="mt-3 text-xs leading-relaxed text-papel/60">
-                            Precios, horarios, dirección y teléfono son datos de ejemplo. Las imágenes de las salas son
-                            ilustraciones dibujadas, no fotografías del local.
+                            Precios, horarios, dirección y teléfono son datos de ejemplo.
                         </p>
                     </div>
                 </div>

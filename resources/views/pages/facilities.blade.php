@@ -16,7 +16,7 @@
                 </h1>
 
                 <p class="border-2 border-tinta px-2.5 py-1.5 text-[10px] uppercase tracking-[0.2em]">
-                    Ilustraciones de demostración
+                    Datos de demostración
                 </p>
             </div>
 
@@ -60,11 +60,16 @@
                             'lg:grid-cols-[1fr_1.2fr]' => $loop->even,
                         ])
                     >
-                        <div @class(['relative max-w-[560px]', 'lg:order-2' => $loop->even])>
-                            <x-illustration :scene="$zone['scene']" class="border-2 border-papel/15" />
-                            <span class="absolute left-2 top-2 bg-tinta/90 px-1.5 py-1 text-[9px] uppercase tracking-[0.18em] text-papel/70">
-                                Ilustración
-                            </span>
+                        <div @class(['max-w-[560px]', 'lg:order-2' => $loop->even])>
+                            <img
+                                src="{{ asset($zone['photo']) }}"
+                                alt="{{ $zone['alt'] }}"
+                                width="1600"
+                                height="1200"
+                                loading="eager"
+                                decoding="async"
+                                class="block aspect-[4/3] w-full border-2 border-papel/15 object-cover"
+                            >
                         </div>
 
                         <figcaption @class(['lg:order-1' => $loop->even])>

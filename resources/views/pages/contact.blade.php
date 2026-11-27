@@ -113,11 +113,16 @@
             </div>
 
             <figure class="self-start border-[3px] border-papel/25 bg-[#211c15] p-2">
-                <div class="relative">
-                    <x-illustration scene="entrada" class="border-2 border-papel/15" />
-                    <span class="absolute left-2 top-2 bg-tinta/90 px-1.5 py-1 text-[9px] uppercase tracking-[0.18em] text-papel/70">
-                        Ilustración
-                    </span>
+                <div>
+                    <img
+                        src="{{ asset($entrada['photo']) }}"
+                        alt="{{ $entrada['alt'] }}"
+                        width="1600"
+                        height="1200"
+                        loading="eager"
+                        decoding="async"
+                        class="block aspect-[4/3] w-full border-2 border-papel/15 object-cover"
+                    >
                 </div>
                 <figcaption class="px-1 pb-1 pt-2.5 text-[11px] leading-snug text-papel/60">
                     La entrada, a media cuadra del mercado.

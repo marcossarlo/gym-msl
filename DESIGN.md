@@ -139,7 +139,7 @@ components:
 
 La página no imita un sitio de gimnasio: es un muro pintado a mano y el tarifario es la obra. La composición se lee como rotulación popular peruana — fondo de esmalte a sangre, tinta negra de borde entero, papel pegado encima y una sola fila de rojo señal donde está el precio que conviene. La densidad es alta y ordenada, de cartel de esquina: pocos elementos, cada uno grande, nada decorativo que no diga un dato.
 
-El material es opaco y plano. No hay vidrio, degradados ni luces; la profundidad sale de bandas de color alternadas y de las reglas de tinta que separan secciones. La fotografía de gimnasio está ausente por decisión: las salas se dibujan como láminas planas dentro del mismo mundo y se rotulan como ilustración, no como foto.
+El material de la página es opaco y plano: no hay vidrio, degradados ni luces en la interfaz; la profundidad sale de bandas de color alternadas y de las reglas de tinta que separan secciones. Las salas se muestran con fotografías enmarcadas en tinta, tratadas como material del local; no hay fotos de atletas posando, resultados ni testimonios.
 
 La autoridad del sistema viene de la transparencia, no del músculo. La fila roja no grita «oferta»: marca el plan que más conviene porque cuesta menos por mes. La única acción importante, WhatsApp, repite la misma placa roja en los tres puntos donde alguien puede decidir. El canon de la categoría —hero oscuro, foto de atleta, acento lima y tres tarjetas de plan— es la referencia que este sistema rechaza.
 
@@ -157,7 +157,7 @@ Paleta de esmalte y tinta: un amarillo de pared, un negro de rótulo, un rojo de
 
 ### Primary
 - **Esmalte de pared** (`{colors.enamel-yellow}`): fondo a sangre de la portada y de toda banda principal. Es el color que define el mundo; ninguna sección compite con él en superficie.
-- **Esmalte en sombra** (`{colors.enamel-shadow}`): reservado a estados presionados y a detalles de ilustración; no se usa como fondo de bloque.
+- **Esmalte en sombra** (`{colors.enamel-shadow}`): reservado a estados presionados y a detalles de la sala; no se usa como fondo de bloque.
 
 ### Secondary
 - **Rojo de señal** (`{colors.signal-red}`): solo dos usos, la fila del plan trimestral y toda acción de WhatsApp. Su escasez es lo que lo vuelve una instrucción.
@@ -165,13 +165,13 @@ Paleta de esmalte y tinta: un amarillo de pared, un negro de rótulo, un rojo de
 
 ### Tertiary
 - **Azul de cierre** (`{colors.closing-blue}`): banda final de la página y bloques de clase en la barra de horario. También marca los checks de «incluye».
-- **Azul de cierre, claro** (`{colors.closing-blue-light}`): apoyo en ilustraciones; nunca texto sobre papel.
+- **Azul de cierre, claro** (`{colors.closing-blue-light}`): apoyo en detalles gráficos; nunca texto sobre papel.
 
 ### Neutral
 - **Tinta** (`{colors.ink}`): tipografía, bordes, banda de cabecera y pie. Es el único color que puede llevar texto de cuerpo sobre papel o esmalte.
 - **Tinta suave** (`{colors.ink-soft}`): texto secundario sobre esmalte, donde la tinta plena pesaría demasiado.
 - **Papel** (`{colors.paper}`): paneles de tarifario, fondo de la sección de horario y texto sobre tinta o rojo.
-- **Papel en sombra** (`{colors.paper-shade}`): tramos cerrados del horario, hover de filas y fondos de ilustración.
+- **Papel en sombra** (`{colors.paper-shade}`): tramos cerrados del horario, hover de filas y fondos de las placas.
 
 ### Named Rules
 **The Two-Ink Rule.** Solo tinta y papel cargan texto; el rojo y el azul son superficies o marcas, nunca color de párrafo.
@@ -197,7 +197,7 @@ Paleta de esmalte y tinta: un amarillo de pared, un negro de rótulo, un rojo de
 - **Body sm** (400, 0.8125rem, 1.45): resúmenes de plan, listas de inclusión y notas al pie del tarifario.
 - **Caption** (400, 0.6875rem, 1.35): detalle de zona y metadatos sobre fondo oscuro.
 - **Label** (500, 0.625rem, 1.4, 0.18em, mayúsculas): navegación, botones, marcas de demostración y estado abierto/cerrado.
-- **Label sm** (500, 0.5625rem, 1.4, 0.22em, mayúsculas): cabecera del panel de tarifario, rótulo de ilustración, eje y sala del horario. Es el piso del sistema: no existe texto menor a 9px.
+- **Label sm** (500, 0.5625rem, 1.4, 0.22em, mayúsculas): cabecera del panel de tarifario, rótulo de sala, eje y sala del horario. Es el piso del sistema: no existe texto menor a 9px.
 
 ### Named Rules
 **The Poster Caps Rule.** La display siempre va en mayúsculas; no existe display en caja baja ni en cursiva.
@@ -206,7 +206,7 @@ Paleta de esmalte y tinta: un amarillo de pared, un negro de rótulo, un rojo de
 
 ## Layout
 
-Contenedor de 1200px con 20px de margen lateral; nada se centra en una columna estrecha. La portada alterna bandas a sangre separadas por reglas de tinta de 3px: esmalte, tinta, esmalte, papel y azul. El hero usa una retícula de 12 columnas en escritorio (7 de texto y tarifario, 5 de lámina y acción) que colapsa a una sola columna por debajo de 1024px, con la acción de WhatsApp subida bajo el párrafo para que quepa en el primer viewport móvil.
+Contenedor de 1200px con 20px de margen lateral; nada se centra en una columna estrecha. La portada alterna bandas a sangre separadas por reglas de tinta de 3px: esmalte, tinta, esmalte, papel y azul. El hero usa una retícula de 12 columnas en escritorio (7 de texto y tarifario, 5 de foto y acción) que colapsa a una sola columna por debajo de 1024px, con la acción de WhatsApp subida bajo el párrafo para que quepa en el primer viewport móvil.
 
 El ritmo vertical es de cartel: 56px de relleno por banda, 24–40px entre bloques internos, y el titular de portada arrancando a 48px del borde superior. Los paneles se pegan a la retícula, sin flotar ni centrarse; la única pieza que se separa del muro es el panel de papel del tarifario.
 
@@ -222,7 +222,7 @@ Sistema plano por defecto: la profundidad se construye con bandas de color y reg
 
 ## Shapes
 
-Todo es rectángulo. El radio de esquina es cero en placas, paneles, filas y botones; la única forma redonda del sistema es el punto de estado de 10px y los objetos circulares dentro de las ilustraciones. El borde es estructural: 3px de tinta para el contorno de cualquier panel o placa, 2px para divisiones internas de peso medio y 1px al 15% de tinta para separadores de metadatos.
+Todo es rectángulo. El radio de esquina es cero en placas, paneles, filas y botones; la única forma redonda de la interfaz es el punto de estado de 10px; las fotos traen sus propias formas. El borde es estructural: 3px de tinta para el contorno de cualquier panel o placa, 2px para divisiones internas de peso medio y 1px al 15% de tinta para separadores de metadatos.
 
 ## Components
 
@@ -251,7 +251,7 @@ Todo es rectángulo. El radio de esquina es cero en placas, paneles, filas y bot
 
 **Tariff panel (la obra).** Cabecera de tinta con dos etiquetas de 9px —«Tarifario» y «Cifras de demostración»— y tres filas de papel separadas por 3px de tinta. Cada fila es una etiqueta de canto: nombre del plan en display 27px, resumen de 10px en mayúsculas y la cifra a 42px con numerales tabulares. La fila trimestral va rellena de rojo y es la única que cambia de color al pasar el cursor.
 
-**Zone plate (placa estarcida).** Figura de borde 3px sobre fondo oscuro, con lámina SVG plana y rótulo tipo equipamiento (`SALA 1 · MUSCULACIÓN`) en display 20px más un detalle de 11px. Al pasar el cursor por la retícula, las otras dos placas bajan al 40% de opacidad en 220ms.
+**Zone plate (placa estarcida).** Figura de borde 3px sobre fondo oscuro, con fotografía de la sala (4:3, object-cover) y rótulo tipo equipamiento (`SALA 1 · MUSCULACIÓN`) en display 20px más un detalle de 11px. Al pasar el cursor por la retícula, las otras dos placas bajan al 40% de opacidad en 220ms.
 
 **Schedule band (horario medido).** Cabecera de tinta con el día y el rango, y una barra de 36px que mide el horario real sobre un eje de 6:00 a 22:00: tramos cerrados rayados, clases en azul de cierre y una línea roja de 3px marcando la hora actual. Debajo, cada clase en una fila con la hora en display tabular.
 
@@ -261,6 +261,7 @@ Todo es rectángulo. El radio de esquina es cero en placas, paneles, filas y bot
 
 ### Do:
 - **Do** dejar que el esmalte ocupe la superficie a sangre; los paneles se apoyan encima como papel o banda de tinta.
+- **Do** enmarcar las fotos de las salas con la regla del panel y recortarlas a 4:3.
 - **Do** componer cada precio a escala de cartel con numerales tabulares y el prefijo `S/` pequeño.
 - **Do** cerrar cada panel con 3px de tinta y usar la misma regla para dividir filas.
 - **Do** reservar el rojo para la fila trimestral y las placas de WhatsApp.
@@ -276,3 +277,4 @@ Todo es rectángulo. El radio de esquina es cero en placas, paneles, filas y bot
 - **Don't** sustituir iconos por glifos Unicode o emoji.
 - **Don't** componer texto corrido en la display ni titulares en Archivo.
 - **Don't** publicar una cifra de demostración sin su marca de demostración visible.
+- **Don't** usar fotos con texto, marcas de agua o resultados.

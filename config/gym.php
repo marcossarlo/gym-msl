@@ -149,6 +149,8 @@ return [
     'zones' => [
         [
             'scene' => 'musculacion',
+            'photo' => 'images/salas/sala-musculacion.webp',
+            'alt' => 'Mancuernas en el rack de la Sala 1',
             'name' => 'Musculación',
             'label' => 'Sala 1 · Musculación',
             'detail' => 'Rack, banco y mancuernas de 2 a 30 kg.',
@@ -156,6 +158,8 @@ return [
         ],
         [
             'scene' => 'funcional',
+            'photo' => 'images/salas/sala-funcional.webp',
+            'alt' => 'Dos personas entrenando con un balón medicinal en la Sala 2',
             'name' => 'Funcional',
             'label' => 'Sala 2 · Funcional',
             'detail' => 'Kettlebells, balones y colchonetas.',
@@ -163,6 +167,8 @@ return [
         ],
         [
             'scene' => 'entrada',
+            'photo' => 'images/salas/entrada.webp',
+            'alt' => 'Persiana roja de la entrada del gimnasio',
             'name' => 'Entrada',
             'label' => 'Entrada',
             'detail' => 'A media cuadra del mercado, con reja abierta hasta el cierre.',

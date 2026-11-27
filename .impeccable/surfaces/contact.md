@@ -21,7 +21,7 @@ La dirección, la referencia de la entrada (a media cuadra del mercado, reja abi
 
 ## Chosen direction
 
-**El letrero de la puerta** — la página es el letrero de la entrada: la dirección escrita a escala de cartel sobre tinta, el horario como placa y la puerta ilustrada al costado. Cierra con la primera visita y lo que hay que llevar.
+**El letrero de la puerta** — la página es el letrero de la entrada: la dirección escrita a escala de cartel sobre tinta, el horario como placa y la puerta fotografiada al costado. Cierra con la primera visita y lo que hay que llevar.
 
 ## Unresolved
 
@@ -33,7 +33,7 @@ La dirección, la referencia de la entrada (a media cuadra del mercado, reja abi
 
 THESIS: La página de contacto es el letrero de la puerta: la dirección ocupa el cartel y el horario se lee como una placa, no como un pie de página.
 
-OWN-WORLD: Esmalte #EFB51B en la cabecera; tinta #16130F para la banda del letrero; papel #F7F1E1 para la placa de horario; rojo #C42B1C solo en la placa de WhatsApp; la ilustración de la entrada rotulada «Ilustración». Display condensada en mayúsculas y cifras tabulares; nada de tarjetas redondeadas.
+OWN-WORLD: Esmalte #EFB51B en la cabecera; tinta #16130F para la banda del letrero; papel #F7F1E1 para la placa de horario; rojo #C42B1C solo en la placa de WhatsApp; la fotografía de la entrada. Display condensada en mayúsculas y cifras tabulares; nada de tarjetas redondeadas.
 
 STORY: El visitante encuentra la dirección y la referencia, confirma el horario y si está abierto, abre el mapa o escribe por WhatsApp, y sabe qué llevar si va por primera vez.
 
