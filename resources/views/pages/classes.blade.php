@@ -30,7 +30,7 @@
 <x-layout title="Clases">
     {{-- Programa: una hoja prendida al muro --}}
     <section class="border-b-[3px] border-tinta">
-        <div class="mx-auto max-w-[1200px] px-5 pb-10 pt-10">
+        <div class="mx-auto max-w-300 px-5 pb-10 pt-10">
             <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 border-b-[3px] border-tinta pb-5">
                 <h1 class="font-display text-[clamp(2.8rem,4.4vw,3.5rem)] font-extrabold uppercase leading-[0.86] tracking-[-0.01em]">
                     El programa<br>de la semana.
@@ -42,16 +42,16 @@
             </div>
 
             <div class="relative mt-10">
-                <span aria-hidden="true" class="absolute -top-[9px] left-8 z-10 h-[18px] w-[18px] rounded-full border-[3px] border-tinta bg-tinta lg:left-12">
-                    <span class="absolute left-[3px] top-[3px] h-1 w-1 rounded-full bg-papel/70"></span>
+                <span aria-hidden="true" class="absolute -top-2.25 left-8 z-10 h-4.5] w-4.5 rounded-full border-[3px] border-tinta bg-tinta lg:left-12">
+                    <span class="absolute left-0.75 top-0.75 h-1 w-1 rounded-full bg-papel/70"></span>
                 </span>
-                <span aria-hidden="true" class="absolute -top-[9px] right-8 z-10 h-[18px] w-[18px] rounded-full border-[3px] border-tinta bg-tinta lg:right-12">
-                    <span class="absolute left-[3px] top-[3px] h-1 w-1 rounded-full bg-papel/70"></span>
+                <span aria-hidden="true" class="absolute -top-2.25 right-8 z-10 h-4.5 w-4.5 rounded-full border-[3px] border-tinta bg-tinta lg:right-12">
+                    <span class="absolute left-0.75 top-0.75 h-1 w-1 rounded-full bg-papel/70"></span>
                 </span>
 
                 <div class="border-[3px] border-tinta bg-papel shadow-[0_26px_44px_-32px_rgba(22,19,15,0.9)]">
                     <div class="flex flex-wrap items-end justify-between gap-2 border-b-[3px] border-tinta px-5 py-4 lg:px-6">
-                        <h2 class="font-display text-[27px] font-extrabold uppercase leading-none tracking-[0.05em]">
+                        <h2 class="font-display text-[27px] font-extrabold uppercase leading-none tracking-wider">
                             Programa de clases
                         </h2>
                         <p class="text-[9px] uppercase tracking-[0.2em] text-tinta/70">Sala 1 y Sala 2 · Huancayo</p>
@@ -134,7 +134,7 @@
 
     {{-- Hoja de instrucciones: cómo empezar y cuál elegir --}}
     <section class="border-b-[3px] border-tinta bg-papel">
-        <div class="mx-auto max-w-[1200px] px-5 py-12">
+        <div class="mx-auto max-w-300 px-5 py-12">
             <div class="flex flex-wrap items-end justify-between gap-4 border-b-[3px] border-tinta pb-4">
                 <h2 class="font-display text-[clamp(2rem,3.6vw,2.75rem)] font-extrabold uppercase leading-[0.9]">
                     Cómo empezar
@@ -185,7 +185,7 @@
 
     {{-- Cierre: la primera visita --}}
     <section class="on-dark bg-azul text-papel">
-        <div class="mx-auto grid max-w-[1200px] gap-10 px-5 py-14 lg:grid-cols-[1.15fr_1fr]">
+        <div class="mx-auto grid max-w-300 gap-10 px-5 py-14 lg:grid-cols-[1.15fr_1fr]">
             <div>
                 <h2 class="font-display text-[clamp(2.6rem,5vw,4rem)] font-extrabold uppercase leading-[0.88]">
                     Ven a probar.<br>No pagas ese día.
