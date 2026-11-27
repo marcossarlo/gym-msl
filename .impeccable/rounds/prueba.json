@@ -1,0 +1,46 @@
+{
+  "title": "Elige la estructura de la página de prueba",
+  "question": "El sorteo puso «La tarjeta de invitación» como primera carta. Quédate con ella, toma otra o vuelve a tirar.",
+  "steer": true,
+  "reroll": { "registers": ["safer", "bolder"] },
+  "buildPath": { "value": "code", "toggle": true },
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "La tarjeta de invitación",
+      "kicker": "THE ROLL",
+      "lineage": "la tarjeta de invitación impresa que se entrega en la mano",
+      "thesis": "La página es una invitación impresa: el gimnasio te invita una clase y el talón de respuesta abre WhatsApp.",
+      "palette": ["#efb51b", "#16130f", "#f7f1e1", "#c42b1c"],
+      "materials": ["papel de invitación", "tinta", "sello rojo"],
+      "viewport": "Muro amarillo con una tarjeta de papel grande centrada: «Te invitamos tu primera clase», los datos en dos columnas y un talón rojo «Reservar» al pie.",
+      "risk": "Si la tarjeta se vuelve un formulario de tarjeta de crédito, el mundo se pierde y la invitación se lee como trámite.",
+      "html": ".impeccable/mocks/decision/prueba-tarjeta.html"
+    },
+    {
+      "id": "dealt-hoja",
+      "kind": "dealt",
+      "label": "La hoja de instrucciones",
+      "lineage": "la hoja de instrucciones prendida junto a la puerta",
+      "thesis": "La página es la hoja que explica la primera visita: tres pasos, qué llevar y cuándo venir, con la acción al pie.",
+      "palette": ["#f7f1e1", "#16130f", "#c42b1c", "#efb51b"],
+      "materials": ["papel rayado", "chinche", "tinta"],
+      "viewport": "Una hoja de papel prendida al muro, con el título «Cómo es tu primera visita», tres pasos numerados, una columna de qué llevar y el botón rojo al pie.",
+      "risk": "Puede leerse como la sección «Cómo empezar» de clases repetida en una página entera.",
+      "html": ".impeccable/mocks/decision/prueba-hoja.html"
+    },
+    {
+      "id": "dealt-cartel",
+      "kind": "dealt",
+      "label": "El cartel de la vereda",
+      "lineage": "el cartel de piso que se saca a la vereda",
+      "thesis": "La página es el cartel de la vereda: «Primera clase gratis» a escala de calle, con los datos y la flecha a la puerta.",
+      "palette": ["#efb51b", "#16130f", "#c42b1c", "#f7f1e1"],
+      "materials": ["cartón pintado", "caballete", "tinta"],
+      "viewport": "Un caballete de cartón sobre la vereda amarilla: «PRIMERA CLASE GRATIS» en grande, una flecha roja, el horario y el talón de WhatsApp.",
+      "risk": "Si el cartel se pinta entero como afiche, la página no tiene partes que funcionen; el CTA tiene que ser una placa real.",
+      "html": ".impeccable/mocks/decision/prueba-cartel.html"
+    }
+  ]
+}

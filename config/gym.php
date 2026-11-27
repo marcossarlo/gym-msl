@@ -149,18 +149,24 @@ return [
     'zones' => [
         [
             'scene' => 'musculacion',
+            'name' => 'Musculación',
             'label' => 'Sala 1 · Musculación',
             'detail' => 'Rack, banco y mancuernas de 2 a 30 kg.',
+            'features' => ['Rack', 'Banco', 'Mancuernas de 2 a 30 kg'],
         ],
         [
             'scene' => 'funcional',
+            'name' => 'Funcional',
             'label' => 'Sala 2 · Funcional',
             'detail' => 'Kettlebells, balones y colchonetas.',
+            'features' => ['Kettlebells', 'Balones', 'Colchonetas'],
         ],
         [
             'scene' => 'entrada',
+            'name' => 'Entrada',
             'label' => 'Entrada',
             'detail' => 'A media cuadra del mercado, con reja abierta hasta el cierre.',
+            'features' => ['Reja abierta hasta el cierre', 'A media cuadra del mercado'],
         ],
     ],
 
@@ -207,6 +213,97 @@ return [
         [
             'title' => 'Si faltas o llegas tarde',
             'body' => 'Si avisas, la clase suelta no se cobra. No hay reposiciones de clases grupales.',
+        ],
+    ],
+
+    'faq' => [
+        [
+            'id' => 'precio',
+            'title' => 'Precio y pagos',
+            'link' => ['label' => 'Ver tarifas', 'route' => 'pricing'],
+            'items' => [
+                [
+                    'q' => '¿Cuánto cuesta entrenar?',
+                    'a' => 'El plan mensual cuesta S/ 80; el trimestral, S/ 210; la clase suelta, S/ 10. Está todo en Tarifas, sin letra chica.',
+                ],
+                [
+                    'q' => '¿Hay matrícula o inscripción?',
+                    'a' => 'No. Tampoco hay permanencia mínima. Si un cobro no aparece en el tarifario, no existe.',
+                ],
+                [
+                    'q' => '¿Cómo puedo pagar?',
+                    'a' => 'Yape, efectivo o tarjeta en el local.',
+                ],
+                [
+                    'q' => '¿Puedo congelar o cambiar de plan?',
+                    'a' => 'Puedes congelar una semana al año y cambiar de plan al terminar el período pagado.',
+                ],
+            ],
+        ],
+        [
+            'id' => 'primera-visita',
+            'title' => 'La primera visita',
+            'link' => ['label' => 'Ver clases', 'route' => 'classes'],
+            'items' => [
+                [
+                    'q' => '¿La primera visita es gratis?',
+                    'a' => 'Sí. Entras, ves la sala y pruebas la clase que elijas. No pagas nada ese día.',
+                ],
+                [
+                    'q' => '¿Necesito experiencia?',
+                    'a' => 'No. Funcional tiene opciones suaves, baile no pide experiencia previa y en musculación te armamos una rutina inicial.',
+                ],
+                [
+                    'q' => '¿Qué llevo?',
+                    'a' => 'Ropa cómoda, agua y una toalla. En spinning, la bicicleta la pone el gimnasio.',
+                ],
+                [
+                    'q' => '¿Tengo que avisar?',
+                    'a' => 'Para musculación puedes entrar en cualquier horario. Para una clase grupal, escríbenos y te confirmamos el horario.',
+                ],
+            ],
+        ],
+        [
+            'id' => 'clases-horario',
+            'title' => 'Clases y horario',
+            'link' => ['label' => 'Ver horario', 'route' => 'schedule'],
+            'items' => [
+                [
+                    'q' => '¿Qué clases hay?',
+                    'a' => 'Musculación libre, funcional, spinning y baile. Cada una tiene su sala y su horario.',
+                ],
+                [
+                    'q' => '¿Hay clases por la mañana?',
+                    'a' => 'Funcional a las 6:00 de lunes a viernes y a las 8:00 el sábado; spinning a las 9:00 el sábado. La musculación está abierta todo el horario.',
+                ],
+                [
+                    'q' => '¿Qué pasa si falto o llego tarde?',
+                    'a' => 'Si avisas, la clase suelta no se cobra. No hay reposiciones de clases grupales.',
+                ],
+                [
+                    'q' => '¿Atienden domingo?',
+                    'a' => 'No. Lunes a viernes de 6:00 a 22:00 y sábado de 7:00 a 14:00.',
+                ],
+            ],
+        ],
+        [
+            'id' => 'local',
+            'title' => 'El local',
+            'link' => ['label' => 'Ver contacto', 'route' => 'contact'],
+            'items' => [
+                [
+                    'q' => '¿Dónde están?',
+                    'a' => 'Jr. Ejemplo 123, Huancayo; a media cuadra del mercado, con reja abierta hasta el cierre.',
+                ],
+                [
+                    'q' => '¿Venden suplementos?',
+                    'a' => 'No. No hay nada que comprar en el mostrador.',
+                ],
+                [
+                    'q' => '¿Hay contrato anual?',
+                    'a' => 'No. No hay permanencia mínima ni renovación automática; pagas el período que elijas.',
+                ],
+            ],
         ],
     ],
 ];

@@ -1,0 +1,46 @@
+{
+  "title": "Elige la estructura de la página de equipo",
+  "question": "El sorteo puso «Las iniciales» como primera carta. Quédate con ella, toma otra o vuelve a tirar.",
+  "steer": true,
+  "reroll": { "registers": ["safer", "bolder"] },
+  "buildPath": { "value": "code", "toggle": true },
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "Las iniciales",
+      "kicker": "THE ROLL",
+      "lineage": "las iniciales pintadas en la puerta de cada sala",
+      "thesis": "La página es un muro de iniciales: una placa por rol, con la letra enorme y el oficio debajo.",
+      "palette": ["#efb51b", "#16130f", "#f7f1e1", "#c42b1c"],
+      "materials": ["placa de papel", "letra de pincel", "tinta"],
+      "viewport": "Cuatro placas de papel en fila sobre el muro amarillo: M, F, S y B a 150px, el rol, qué hace y su franja; la acción en la cabecera.",
+      "risk": "Si las iniciales no se explican solas, el muro se lee como un abecedario y no como el equipo.",
+      "html": ".impeccable/mocks/decision/equipo-iniciales.html"
+    },
+    {
+      "id": "dealt-mostrador",
+      "kind": "dealt",
+      "label": "El mostrador del entrenador",
+      "lineage": "la nota que el entrenador deja sobre el mostrador",
+      "thesis": "La página es la nota del entrenador: «no vas a adivinar qué hacer», con los cuatro roles al pie.",
+      "palette": ["#f7f1e1", "#16130f", "#c42b1c", "#efb51b"],
+      "materials": ["papel de nota", "sello", "mostrador de tinta"],
+      "viewport": "Una nota de papel grande apoyada en un mostrador de tinta: el texto del entrenador, el sello con la M y la lista de roles con sus franjas.",
+      "risk": "Si la nota se centra en una sola persona, la página de equipo se vuelve la página de un entrenador.",
+      "html": ".impeccable/mocks/decision/equipo-mostrador.html"
+    },
+    {
+      "id": "dealt-plano",
+      "kind": "dealt",
+      "label": "El plano de la sala",
+      "lineage": "el plano dibujado en la pared para saber quién está en cada sala",
+      "thesis": "La página es un plano de las dos salas: cada rol ocupa su zona y su franja, como un puesto en el mapa.",
+      "palette": ["#efb51b", "#16130f", "#f7f1e1", "#1c3f6e"],
+      "materials": ["plano de tinta", "placa estarcida", "papel"],
+      "viewport": "Un plano de dos salas y la entrada sobre el muro: los roles con su inicial y su horario dentro de cada sala, y la acción arriba.",
+      "risk": "Puede leerse como la página de instalaciones otra vez, con personas puestas como etiquetas.",
+      "html": ".impeccable/mocks/decision/equipo-plano.html"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Elige la estructura de la página nosotros",
+  "question": "El sorteo puso «El cuaderno del barrio» como primera carta. Quédate con ella, toma otra o vuelve a tirar.",
+  "steer": true,
+  "reroll": { "registers": ["safer", "bolder"] },
+  "buildPath": { "value": "code", "toggle": true },
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "El cuaderno del barrio",
+      "kicker": "THE ROLL",
+      "lineage": "el cuaderno de notas que queda abierto en el mostrador",
+      "thesis": "La página es un cuaderno abierto: el barrio en una página, la sala en la otra, y lo que no hacemos al pie.",
+      "palette": ["#efb51b", "#16130f", "#f7f1e1", "#c42b1c"],
+      "materials": ["papel rayado", "lomo de tinta", "sello"],
+      "viewport": "Un cuaderno de papel abierto sobre el muro amarillo: a la izquierda «El barrio», a la derecha «La sala» y la lista de lo que no hacemos; la acción arriba.",
+      "risk": "Si el cuaderno se vuelve un bloc de notas decorativo, la historia se lee como relleno y no como la razón del gimnasio.",
+      "html": ".impeccable/mocks/decision/nosotros-cuaderno.html"
+    },
+    {
+      "id": "dealt-razones",
+      "kind": "dealt",
+      "label": "La pared de las razones",
+      "lineage": "las razones pintadas en placas y colgadas en la pared",
+      "thesis": "La página es una pared de razones: cuatro placas de distinto tamaño explican por qué el gimnasio es así.",
+      "palette": ["#efb51b", "#16130f", "#f7f1e1", "#c42b1c"],
+      "materials": ["placa de papel", "chinche", "tinta"],
+      "viewport": "Cuatro placas de papel de tamaños distintos en el muro: precio antes, una sola cuota, sin suplementos, primera visita gratis; la acción arriba.",
+      "risk": "Si las placas se igualan, la pared se vuelve una fila de tarjetas de beneficios.",
+      "html": ".impeccable/mocks/decision/nosotros-razones.html"
+    },
+    {
+      "id": "dealt-manifiesto",
+      "kind": "dealt",
+      "label": "El manifiesto de lo que no hacemos",
+      "lineage": "la lista de lo que el gimnasio no cobra, no vende y no promete",
+      "thesis": "La página es un manifiesto negativo: cinco cosas que no hacemos, en display, y una sola que sí.",
+      "palette": ["#efb51b", "#16130f", "#f7f1e1", "#c42b1c"],
+      "materials": ["tinta", "papel", "regla"],
+      "viewport": "Cinco líneas de tinta a escala de cartel sobre el muro: «No cobramos matrícula», «No hay contrato anual», «No vendemos suplementos», «No prometemos resultados», «No hay sala premium»; abajo, lo que sí.",
+      "risk": "Una página de negaciones puede leerse fría o defensiva; el cierre tiene que dar la bienvenida.",
+      "html": ".impeccable/mocks/decision/nosotros-manifiesto.html"
+    }
+  ]
+}
