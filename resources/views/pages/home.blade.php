@@ -59,8 +59,12 @@
 
         <div class="mx-auto grid max-w-[1200px] gap-10 px-5 pb-12 pt-10 lg:grid-cols-12 lg:gap-8 lg:pb-14 lg:pt-12">
             <div class="lg:col-span-7">
+                <p class="mb-4 text-[10px] uppercase tracking-[0.24em] text-tinta/60">
+                    El precio está en la pared
+                </p>
+
                 <h1 class="max-w-[13ch] font-display text-[clamp(3.1rem,6.4vw,6rem)] font-extrabold uppercase leading-[0.86] tracking-[-0.01em]">
-                    El precio está<br>en la pared.
+                    Tu gimnasio<br>en Huancayo.
                 </h1>
 
                 <p class="mt-5 max-w-[46ch] text-[16px] leading-relaxed text-tinta/80">
@@ -195,7 +199,7 @@
                             alt="{{ $zone['alt'] }}"
                             width="1600"
                             height="1200"
-                            loading="eager"
+                            loading="lazy"
                             decoding="async"
                             class="block aspect-[4/3] w-full border-2 border-papel/15 object-cover"
                         >
@@ -292,7 +296,7 @@
         <div class="mx-auto max-w-[1200px] px-5 py-14">
             <div class="flex flex-wrap items-end justify-between gap-6">
                 <h2 class="font-display text-[clamp(2.4rem,4.4vw,3.6rem)] font-extrabold uppercase leading-[0.9]">
-                    Horario
+                    Horario de clases y musculación
                 </h2>
                 <p class="flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-tinta/75">
                     <span @class([
@@ -390,7 +394,7 @@
                     <x-icon name="whatsapp" class="h-7 w-7" />
                     <span>
                         <span class="block font-display text-2xl font-extrabold uppercase leading-none tracking-[0.03em]">Escríbenos</span>
-                        <span class="mt-1 block text-[10px] uppercase tracking-[0.18em] text-papel/85">WhatsApp · {{ config('gym.whatsapp_display') }}</span>
+                        <span class="mt-1 block text-[10px] uppercase tracking-[0.18em] text-papel">WhatsApp · {{ config('gym.whatsapp_display') }}</span>
                     </span>
                 </a>
             </div>

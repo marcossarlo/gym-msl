@@ -27,13 +27,13 @@
     ];
 @endphp
 
-<x-layout title="Clases">
+<x-layout>
     {{-- Programa: una hoja prendida al muro --}}
     <section class="border-b-[3px] border-tinta">
         <div class="mx-auto max-w-300 px-5 pb-10 pt-10">
             <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 border-b-[3px] border-tinta pb-5">
                 <h1 class="font-display text-[clamp(2.8rem,4.4vw,3.5rem)] font-extrabold uppercase leading-[0.86] tracking-[-0.01em]">
-                    El programa<br>de la semana.
+                    Clases grupales<br>en Huancayo.
                 </h1>
 
                 <p class="border-2 border-tinta px-2.5 py-1.5 text-[10px] uppercase tracking-[0.2em]">
@@ -52,7 +52,7 @@
                 <div class="border-[3px] border-tinta bg-papel shadow-[0_26px_44px_-32px_rgba(22,19,15,0.9)]">
                     <div class="flex flex-wrap items-end justify-between gap-2 border-b-[3px] border-tinta px-5 py-4 lg:px-6">
                         <h2 class="font-display text-[27px] font-extrabold uppercase leading-none tracking-wider">
-                            Programa de clases
+                            Programa de clases en Huancayo
                         </h2>
                         <p class="text-[9px] uppercase tracking-[0.2em] text-tinta/70">Sala 1 y Sala 2 · Huancayo</p>
                     </div>
@@ -203,7 +203,7 @@
                     <x-icon name="whatsapp" class="h-7 w-7" />
                     <span>
                         <span class="block font-display text-2xl font-extrabold uppercase leading-none tracking-[0.03em]">Reservar prueba</span>
-                        <span class="mt-1 block text-[10px] uppercase tracking-[0.18em] text-papel/85">WhatsApp · {{ config('gym.whatsapp_display') }}</span>
+                        <span class="mt-1 block text-[10px] uppercase tracking-[0.18em] text-papel">WhatsApp · {{ config('gym.whatsapp_display') }}</span>
                     </span>
                 </a>
             </div>

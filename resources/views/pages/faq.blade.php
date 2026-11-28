@@ -3,13 +3,13 @@
     $questionUrl = $whatsapp.urlencode('Hola, tengo una pregunta sobre GyM mSL.');
 @endphp
 
-<x-layout title="Preguntas frecuentes">
+<x-layout>
     {{-- Cabecera: la hoja de preguntas --}}
     <section class="border-b-[3px] border-tinta">
         <div class="mx-auto max-w-[1200px] px-5 pb-10 pt-10">
             <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 border-b-[3px] border-tinta pb-5">
                 <h1 class="font-display text-[clamp(2.8rem,4.4vw,3.5rem)] font-extrabold uppercase leading-[0.86] tracking-[-0.01em]">
-                    Las preguntas,<br>sin vueltas.
+                    Preguntas frecuentes<br>del gimnasio.
                 </h1>
 
                 <p class="border-2 border-tinta px-2.5 py-1.5 text-[10px] uppercase tracking-[0.2em]">
@@ -109,7 +109,7 @@
                     <x-icon name="whatsapp" class="h-7 w-7" />
                     <span>
                         <span class="block font-display text-2xl font-extrabold uppercase leading-none tracking-[0.03em]">Preguntar</span>
-                        <span class="mt-1 block text-[10px] uppercase tracking-[0.18em] text-papel/85">WhatsApp · {{ config('gym.whatsapp_display') }}</span>
+                        <span class="mt-1 block text-[10px] uppercase tracking-[0.18em] text-papel">WhatsApp · {{ config('gym.whatsapp_display') }}</span>
                     </span>
                 </a>
             </div>

@@ -6,6 +6,10 @@ return [
     'whatsapp' => '51999999999',
     'whatsapp_display' => '999 999 999',
     'address' => 'Jr. Ejemplo 123, Huancayo',
+    'address_street' => 'Jr. Ejemplo 123',
+    'locality' => 'Huancayo',
+    'region' => 'Junín',
+    'country' => 'PE',
     'maps_url' => 'https://www.google.com/maps/search/?api=1&query=Huancayo%2C%20Per%C3%BA',
     'timezone' => 'America/Lima',
 

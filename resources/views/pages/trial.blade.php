@@ -12,7 +12,7 @@
         ->implode(' · ');
 @endphp
 
-<x-layout title="Prueba gratis">
+<x-layout>
     {{-- La invitación --}}
     <section class="border-b-[3px] border-tinta">
         <div class="mx-auto max-w-[1200px] px-5 pb-8 pt-5">
@@ -40,7 +40,7 @@
                         </span>
 
                         <h1 class="mt-2.5 font-display text-[clamp(2.4rem,4.4vw,3.625rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.01em]">
-                            Te invitamos<br>tu primera clase.
+                            Clase de prueba<br>gratis en Huancayo.
                         </h1>
 
                         <p class="mt-3 max-w-[40ch] text-[13px] leading-relaxed text-tinta/80">

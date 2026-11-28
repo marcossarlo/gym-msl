@@ -1,15 +1,33 @@
-@props(['title' => null])
+@props(['title' => null, 'description' => null, 'robots' => null, 'image' => null])
+
+@php
+    $page = config('seo.pages.'.request()->route()?->getName(), []);
+    $siteName = config('gym.name');
+    $pageTitle = $title ?? ($page['title'] ?? null);
+    $metaTitle = $pageTitle ? $pageTitle.' · '.$siteName : $siteName.' · Gimnasio de barrio en Huancayo';
+    $metaDescription = $description ?? ($page['description'] ?? config('gym.description'));
+    $path = '/'.ltrim(request()->path(), '/');
+    $canonical = rtrim(config('app.url'), '/').($path === '/' ? '' : $path);
+@endphp
 
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-PE">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>{{ $title ? $title.' · '.config('gym.name') : config('gym.name').' · Gimnasio de barrio en Huancayo' }}</title>
-        <meta name="description" content="{{ config('gym.description') }}">
+        <title>{{ $metaTitle }}</title>
+        <meta name="description" content="{{ $metaDescription }}">
         <meta name="theme-color" content="#16130f">
         <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo-mark.svg') }}">
+
+        <x-seo
+            :title="$pageTitle ?? $siteName"
+            :description="$metaDescription"
+            :canonical="$canonical"
+            :image="$image ?? config('seo.image')"
+            :robots="$robots ?? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'"
+        />
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
@@ -67,6 +85,7 @@
                             @foreach (config('gym.navigation') as $routeName => $label)
                                 <a
                                     href="{{ route($routeName) }}"
+                                    @if (request()->routeIs($routeName)) aria-current="page" @endif
                                     @class([
                                         'block px-3 py-2 text-[11px] font-medium uppercase tracking-[0.16em]',
                                         'bg-tinta text-esmalte' => request()->routeIs($routeName),
