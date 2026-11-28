@@ -1,6 +1,22 @@
 <?php
 
+use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
+
+Route::get('/robots.txt', fn () => response(
+    "User-agent: *\n".
+    "Allow: /\n".
+    "\n".
+    "# Sitemap\n".
+    'Sitemap: '.rtrim(config('app.url'), '/')."/sitemap.xml\n",
+    200,
+    [
+        'Content-Type' => 'text/plain; charset=UTF-8',
+        'Cache-Control' => 'public, max-age=3600',
+    ],
+))->name('robots');
 
 Route::view('/', 'pages.home')->name('home');
 Route::view('/clases', 'pages.classes')->name('classes');
