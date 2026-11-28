@@ -24,17 +24,16 @@ class SitemapController extends Controller
     }
 
     /**
-     * Rotate the cache key whenever the domain, the SEO config or a page view changes.
+     * Rotate the cache key whenever the domain, the content config or a page view changes.
      */
     private function cacheKey(): string
     {
-        $lastViewEdit = max(array_map(function (array $page): int {
-            $viewPath = resource_path('views/'.$page['view'].'.blade.php');
-
-            return file_exists($viewPath) ? filemtime($viewPath) : 0;
-        }, config('seo.pages')));
-
-        return 'sitemap.xml.'.md5(config('app.url').$lastViewEdit.json_encode(config('seo.pages')));
+        return 'sitemap.xml.'.md5(implode('|', [
+            config('app.url'),
+            json_encode(config('seo.pages')),
+            json_encode(config('gym')),
+            $this->latestModificationTime(),
+        ]));
     }
 
     private function build(): Sitemap
@@ -43,7 +42,7 @@ class SitemapController extends Controller
 
         foreach (config('seo.pages') as $routeName => $page) {
             $sitemap->add(
-                Url::create($this->urlFor($routeName))
+                Url::create(route($routeName))
                     ->setLastModificationDate($this->lastModifiedAt($page['view']))
                     ->setChangeFrequency($page['change_frequency'] ?? Url::CHANGE_FREQUENCY_MONTHLY)
                     ->setPriority((float) ($page['priority'] ?? 0.5)),
@@ -54,22 +53,47 @@ class SitemapController extends Controller
     }
 
     /**
-     * Build absolute URLs from APP_URL so the sitemap always uses the canonical domain.
-     */
-    private function urlFor(string $routeName): string
-    {
-        $path = route($routeName, absolute: false);
-
-        return rtrim(config('app.url'), '/').($path === '/' ? '' : $path);
-    }
-
-    /**
-     * Use the Blade view timestamp so <lastmod> reflects real content changes.
+     * Use the newest view, config or SEO timestamp so <lastmod> reflects real content changes.
      */
     private function lastModifiedAt(string $view): Carbon
     {
-        $viewPath = resource_path('views/'.$view.'.blade.php');
+        return Carbon::createFromTimestamp(
+            max(
+                $this->fileModificationTime($this->viewPath($view)),
+                $this->contentModificationTime(),
+            ),
+            config('app.timezone'),
+        );
+    }
 
-        return Carbon::createFromTimestamp(file_exists($viewPath) ? filemtime($viewPath) : time());
+    private function latestModificationTime(): int
+    {
+        $viewTimes = array_map(
+            fn (array $page): int => $this->fileModificationTime($this->viewPath($page['view'])),
+            config('seo.pages'),
+        );
+
+        return max([$this->contentModificationTime(), ...$viewTimes]);
+    }
+
+    /**
+     * Translate the dotted view name used in config/seo.php into a file path.
+     */
+    private function viewPath(string $view): string
+    {
+        return resource_path('views/'.str_replace('.', '/', $view).'.blade.php');
+    }
+
+    private function contentModificationTime(): int
+    {
+        return max(
+            $this->fileModificationTime(config_path('gym.php')),
+            $this->fileModificationTime(config_path('seo.php')),
+        );
+    }
+
+    private function fileModificationTime(string $path): int
+    {
+        return file_exists($path) ? (int) filemtime($path) : 0;
     }
 }

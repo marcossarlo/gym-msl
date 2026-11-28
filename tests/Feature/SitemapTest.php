@@ -2,28 +2,12 @@
 
 namespace Tests\Feature;
 
+use Tests\Concerns\ProvidesPageRoutes;
 use Tests\TestCase;
 
 class SitemapTest extends TestCase
 {
-    /**
-     * @return array<string, array{string}>
-     */
-    public static function pageRoutes(): array
-    {
-        return [
-            'inicio' => ['home'],
-            'clases' => ['classes'],
-            'horario' => ['schedule'],
-            'tarifas' => ['pricing'],
-            'instalaciones' => ['facilities'],
-            'equipo' => ['team'],
-            'nosotros' => ['about'],
-            'contacto' => ['contact'],
-            'prueba gratis' => ['trial'],
-            'faq' => ['faq'],
-        ];
-    }
+    use ProvidesPageRoutes;
 
     public function test_sitemap_lists_every_page(): void
     {
@@ -60,6 +44,29 @@ class SitemapTest extends TestCase
         foreach ($xml->url as $url) {
             $this->get((string) $url->loc)->assertOk();
         }
+    }
+
+    public function test_lastmod_reflects_the_newest_content_source(): void
+    {
+        $xml = simplexml_load_string($this->get('/sitemap.xml')->getContent());
+
+        $expected = date('c', max(
+            filemtime(config_path('gym.php')),
+            filemtime(config_path('seo.php')),
+            filemtime(resource_path('views/pages/home.blade.php')),
+        ));
+
+        $home = null;
+
+        foreach ($xml->url as $url) {
+            if ((string) $url->loc === route('home')) {
+                $home = $url;
+                break;
+            }
+        }
+
+        $this->assertNotNull($home, 'El sitemap debe incluir la portada.');
+        $this->assertSame($expected, (string) $home->lastmod);
     }
 
     public function test_robots_points_to_the_sitemap(): void
