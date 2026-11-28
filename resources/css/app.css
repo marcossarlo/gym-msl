@@ -127,4 +127,18 @@
         opacity: 1;
     }
 
+    /* Amplía el área táctil de los enlaces subrayados sin mover el texto. */
+    @media (max-width: 767px) {
+        main a.inline-flex[class*='border-b'],
+        main a.inline-block[class*='border-b'] {
+            position: relative;
+        }
+
+        main a.inline-flex[class*='border-b']::after,
+        main a.inline-block[class*='border-b']::after {
+            position: absolute;
+            inset: -10px 0;
+            content: '';
+        }
+    }
 }
