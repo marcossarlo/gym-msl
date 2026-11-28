@@ -1,15 +1,24 @@
 {
     "$schema": "https://opencode.ai/config.json",
     "mcp": {
-        "laravel-boost": {
-            "type": "local",
-            "enabled": true,
-            "command": [
-                "wsl.exe",
-                "/home/marcossarlo/courses/raiola/vibecoding-laravel/.runtime/php/php",
-                "/home/marcossarlo/courses/raiola/vibecoding-laravel/artisan",
-                "boost:mcp"
-            ]
+        "servers": {
+            "laravel-boost": {
+                "type": "local",
+                "command": [
+                    "wsl.exe",
+                    "/home/marcossarlo/courses/raiola/vibecoding-laravel/.runtime/php/php",
+                    "/home/marcossarlo/courses/raiola/vibecoding-laravel/artisan",
+                    "boost:mcp"
+                ]
+            },
+            "chrome-devtools": {
+                "type": "local",
+                "command": [
+                    "npx",
+                    "-y",
+                    "chrome-devtools-mcp@latest"
+                ]
+            }
         }
     }
 }
