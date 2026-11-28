@@ -63,8 +63,8 @@
         <div aria-hidden="true" class="pointer-events-none absolute inset-4 hidden border-2 border-tinta/20 lg:block"></div>
 
         <div class="mx-auto grid max-w-[1200px] gap-10 px-5 pb-12 pt-10 lg:grid-cols-12 lg:gap-8 lg:pb-14 lg:pt-12">
-            <div class="lg:col-span-7">
-                <p class="mb-4 text-[10px] uppercase tracking-[0.24em] text-tinta/60">
+            <div class="min-w-0 lg:col-span-7">
+                <p class="mb-4 text-[12px] uppercase tracking-[0.24em] text-tinta/80">
                     El precio está en la pared
                 </p>
 
@@ -72,7 +72,7 @@
                     Tu gimnasio<br>en Huancayo.
                 </h1>
 
-                <p class="mt-5 max-w-[46ch] text-[16px] leading-relaxed text-tinta/80">
+                <p class="mt-5 max-w-[46ch] text-[18px] leading-relaxed text-tinta/80">
                     Musculación con alguien que te corrige y clases grupales a media cuadra del mercado.
                     Sin matrícula, sin contrato de un año, sin letra chica.
                 </p>
@@ -84,13 +84,13 @@
                 >
                     <span>
                         <span class="block font-display text-[27px] font-extrabold uppercase leading-none tracking-[0.03em]">Escríbenos</span>
-                        <span class="mt-1 block text-[10px] uppercase tracking-[0.18em] text-papel">WhatsApp · {{ config('gym.whatsapp_display') }}</span>
+                        <span class="mt-1 block text-[12px] uppercase tracking-[0.18em] text-papel">WhatsApp · {{ config('gym.whatsapp_display') }}</span>
                     </span>
                     <x-icon name="whatsapp" class="h-7 w-7" />
                 </a>
 
                 <div class="mt-8 max-w-[640px] border-[3px] border-tinta bg-papel shadow-[0_26px_44px_-32px_rgba(22,19,15,0.9)]">
-                    <div class="flex items-center justify-between gap-4 border-b-[3px] border-tinta bg-tinta px-4 py-2 text-[9px] uppercase tracking-[0.22em] text-papel">
+                    <div class="flex items-center justify-between gap-4 border-b-[3px] border-tinta bg-tinta px-4 py-2 text-[14px] uppercase tracking-[0.22em] text-papel">
                         <span>Tarifario</span>
                         <span class="text-papel/60">Cifras de demostración</span>
                     </div>
@@ -109,8 +109,8 @@
                                     {{ $plan['name'] }}
                                 </span>
                                 <span @class([
-                                    'mt-1 block text-[10px] uppercase tracking-[0.14em]',
-                                    'text-papel/80' => $plan['featured'],
+                                    'mt-1 block text-[12px] uppercase tracking-[0.14em]',
+                                    'text-papel' => $plan['featured'],
                                     'text-tinta-suave' => ! $plan['featured'],
                                 ])>
                                     {{ $plan['summary'] }}
@@ -119,9 +119,9 @@
 
                             <span class="flex shrink-0 items-baseline gap-1.5">
                                 <span @class([
-                                    'text-[10px] uppercase tracking-[0.14em]',
-                                    'text-papel/75' => $plan['featured'],
-                                    'text-tinta/60' => ! $plan['featured'],
+                                    'text-[12px] uppercase tracking-[0.14em]',
+                                    'text-papel' => $plan['featured'],
+                                    'text-tinta/80' => ! $plan['featured'],
                                 ])>S/</span>
                                 <span class="font-display text-[42px] font-extrabold leading-none tabular-nums">
                                     {{ $plan['price'] }}
@@ -131,13 +131,13 @@
                     @endforeach
                 </div>
 
-                <p class="mt-3 flex items-start gap-2 text-[13px] leading-snug text-tinta/70">
+                <p class="mt-3 flex items-start gap-2 text-[16px] leading-snug text-tinta/70">
                     <x-icon name="check" class="mt-0.5 h-3.5 w-3.5 text-azul" />
                     Si algo no está en esa lista, no se cobra. El tarifario completo está más abajo.
                 </p>
             </div>
 
-            <div class="lg:col-span-5">
+            <div class="min-w-0 lg:col-span-5">
                 <figure class="border-[3px] border-tinta bg-tinta p-2.5">
                     <div class="border-[3px] border-tinta">
                         <img
@@ -163,12 +163,12 @@
                 >
                     <span>
                         <span class="block font-display text-[27px] font-extrabold uppercase leading-none tracking-[0.03em]">Escríbenos</span>
-                        <span class="mt-1 block text-[10px] uppercase tracking-[0.18em] text-papel">WhatsApp · {{ config('gym.whatsapp_display') }}</span>
+                        <span class="mt-1 block text-[12px] uppercase tracking-[0.18em] text-papel">WhatsApp · {{ config('gym.whatsapp_display') }}</span>
                     </span>
                     <x-icon name="whatsapp" class="h-8 w-8" />
                 </a>
 
-                <div class="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t-[3px] border-tinta pt-3 text-[10px] uppercase tracking-[0.14em] text-tinta/70">
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t-[3px] border-tinta pt-3 text-[12px] uppercase tracking-[0.14em] text-tinta/70">
                     <span>{{ $weekdays['short'] }} {{ $weekdays['open'] }}–{{ $weekdays['close'] }}</span>
                     <span>{{ $saturday['short'] }} {{ $saturday['open'] }}–{{ $saturday['close'] }}</span>
                     <span class="inline-flex items-center gap-2 text-tinta">
@@ -191,7 +191,7 @@
                 <h2 class="font-display text-[clamp(2.4rem,4.4vw,3.6rem)] font-extrabold uppercase leading-[0.9]">
                     La sala, por dentro
                 </h2>
-                <p class="max-w-[44ch] text-sm leading-relaxed text-papel/70">
+                <p class="max-w-[44ch] text-base leading-relaxed text-papel/70">
                     Tres zonas, una sola cuota. Nada de salas premium ni suplementos a la venta en el mostrador.
                 </p>
             </div>
@@ -212,7 +212,7 @@
                             <span class="block font-display text-xl font-bold uppercase leading-none tracking-[0.05em]">
                                 {{ $zone['label'] }}
                             </span>
-                            <span class="mt-1.5 block text-[11px] leading-snug text-papel/60">{{ $zone['detail'] }}</span>
+                            <span class="mt-1.5 block text-[14px] leading-snug text-papel/60">{{ $zone['detail'] }}</span>
                         </figcaption>
                     </figure>
                 @endforeach
@@ -227,7 +227,7 @@
                 <h2 class="font-display text-[clamp(2.4rem,4.4vw,3.6rem)] font-extrabold uppercase leading-[0.9]">
                     El tarifario completo
                 </h2>
-                <p class="max-w-[44ch] text-sm leading-relaxed text-tinta/75">
+                <p class="max-w-[44ch] text-base leading-relaxed text-tinta/75">
                     Tres formas de entrar y lo que incluye cada una. La trimestral es la que más se lleva porque
                     sale menos por mes, no porque tenga un cartel que lo diga.
                 </p>
@@ -243,10 +243,10 @@
                             <h3 class="font-display text-[34px] font-extrabold uppercase leading-none tracking-[0.02em]">
                                 {{ $plan['name'] }}
                             </h3>
-                            <p class="mt-2 text-[13px] leading-snug text-tinta/70">{{ $plan['summary'] }}</p>
+                            <p class="mt-2 text-[16px] leading-snug text-tinta/70">{{ $plan['summary'] }}</p>
                         </div>
 
-                        <ul class="space-y-1.5 text-[13px] leading-snug">
+                        <ul class="space-y-1.5 text-[16px] leading-snug">
                             @foreach ($plan['includes'] as $item)
                                 <li class="flex gap-2">
                                     <x-icon name="check" class="mt-0.5 h-3.5 w-3.5 text-azul" />
@@ -257,7 +257,7 @@
 
                         <div class="flex items-baseline gap-2 md:flex-col md:items-end md:gap-1">
                             <span class="font-display text-[52px] font-extrabold leading-none tabular-nums">S/ {{ $plan['price'] }}</span>
-                            <span class="text-[10px] uppercase tracking-[0.18em] text-tinta/60">{{ $plan['unit'] }}</span>
+                            <span class="text-[12px] uppercase tracking-[0.18em] text-tinta/60">{{ $plan['unit'] }}</span>
                         </div>
                     </article>
                 @endforeach
@@ -266,13 +266,13 @@
             <div class="mt-6 grid gap-4 md:grid-cols-2">
                 <div class="border-[3px] border-tinta bg-papel p-5">
                     <h3 class="font-display text-2xl font-extrabold uppercase leading-none">Lo que no cobramos</h3>
-                    <p class="mt-3 text-[13px] leading-relaxed text-tinta/70">
+                    <p class="mt-3 text-[16px] leading-relaxed text-tinta/70">
                         No hay inscripción, no hay cuota de mantenimiento y no te pedimos firmar un año.
                         Si un cobro no aparece en el tarifario, no existe.
                     </p>
                     <ul class="mt-4 flex flex-wrap gap-2">
                         @foreach (config('gym.not_charged') as $item)
-                            <li class="border-2 border-tinta/25 px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] text-tinta/75">
+                            <li class="border-2 border-tinta/25 px-2.5 py-1 text-[12px] uppercase tracking-[0.14em] text-tinta/75">
                                 {{ $item }}
                             </li>
                         @endforeach
@@ -281,12 +281,12 @@
 
                 <div class="border-[3px] border-tinta bg-rojo p-5 text-papel">
                     <h3 class="font-display text-2xl font-extrabold uppercase leading-none">La primera visita es gratis</h3>
-                    <p class="mt-3 text-[13px] leading-relaxed text-papel">
+                    <p class="mt-3 text-[16px] leading-relaxed text-papel">
                         Ven a la hora que puedas, prueba la sala y decide después. No anotamos tu número para llamarte.
                     </p>
                     <a
                         href="{{ $whatsappUrl }}"
-                        class="mt-4 inline-flex items-center gap-2 border-2 border-papel px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors hover:bg-papel hover:text-rojo"
+                        class="mt-4 inline-flex items-center gap-2 border-2 border-papel px-3 py-2 text-[12px] font-semibold uppercase tracking-[0.16em] transition-colors hover:bg-papel hover:text-rojo"
                     >
                         Reservar por WhatsApp
                         <x-icon name="arrow" class="h-4 w-4" />
@@ -303,13 +303,13 @@
                 <h2 class="font-display text-[clamp(2.4rem,4.4vw,3.6rem)] font-extrabold uppercase leading-[0.9]">
                     Horario de clases y musculación
                 </h2>
-                <p class="flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-tinta/75">
+                <p class="flex items-start gap-2 text-[14px] uppercase tracking-[0.14em] text-tinta/75">
                     <span @class([
-                        'h-2.5 w-2.5 rounded-full',
+                        'mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full',
                         'bg-azul' => $isOpen,
                         'bg-rojo' => ! $isOpen,
                     ])></span>
-                    {{ $status }}
+                    <span>{{ $status }}</span>
                 </p>
             </div>
 
@@ -323,11 +323,11 @@
                     <div class="border-[3px] border-tinta">
                         <div class="flex items-center justify-between gap-3 border-b-[3px] border-tinta bg-tinta px-4 py-2 text-papel">
                             <h3 class="font-display text-xl font-bold uppercase leading-none tracking-[0.04em]">{{ $row['label'] }}</h3>
-                            <span class="text-[10px] uppercase tracking-[0.16em] text-papel/70">{{ $row['open'] }}–{{ $row['close'] }}</span>
+                            <span class="text-[12px] uppercase tracking-[0.16em] text-papel/70">{{ $row['open'] }}–{{ $row['close'] }}</span>
                         </div>
 
                         <div class="px-4 pb-4 pt-4">
-                            <div class="flex justify-between text-[9px] uppercase tracking-[0.12em] text-tinta/65">
+                            <div class="flex justify-between text-[12px] uppercase tracking-[0.12em] text-tinta/65">
                                 @foreach ($axisLabels as $label)
                                     <span>{{ $label }}</span>
                                 @endforeach
@@ -364,16 +364,16 @@
 
                             <ul class="mt-4 space-y-2">
                                 @foreach ($row['slots'] as $slot)
-                                    <li class="flex items-baseline gap-3 border-b border-tinta/15 pb-2 text-[13px]">
+                                    <li class="flex items-baseline gap-3 border-b border-tinta/15 pb-2 text-[16px]">
                                         <span class="w-[92px] shrink-0 font-display text-lg leading-none tabular-nums">
                                             {{ $slot['start'] }}–{{ $slot['end'] }}
                                         </span>
                                         <span class="flex-1 leading-snug">{{ $slot['title'] }}</span>
-                                        <span class="text-[9px] uppercase tracking-[0.14em] text-tinta/70">{{ $slot['room'] }}</span>
+                                        <span class="text-[12px] uppercase tracking-[0.14em] text-tinta/70">{{ $slot['room'] }}</span>
                                     </li>
                                 @endforeach
 
-                                <li class="pt-1 text-[13px] leading-snug text-tinta/75">{{ $row['always'] }}</li>
+                                <li class="pt-1 text-[16px] leading-snug text-tinta/75">{{ $row['always'] }}</li>
                             </ul>
                         </div>
                     </div>
@@ -389,7 +389,7 @@
                 <h2 class="font-display text-[clamp(2.7rem,5.4vw,4.4rem)] font-extrabold uppercase leading-[0.88]">
                     Ven a verla.<br>No hace falta avisar.
                 </h2>
-                <p class="mt-5 max-w-[44ch] text-[16px] leading-relaxed text-papel/80">
+                <p class="mt-5 max-w-[44ch] text-[18px] leading-relaxed text-papel/80">
                     Si prefieres, escríbenos y te decimos qué hay libre esta semana. Contestamos desde el local,
                     entre clase y clase.
                 </p>
@@ -401,21 +401,21 @@
                     <x-icon name="whatsapp" class="h-7 w-7" />
                     <span>
                         <span class="block font-display text-2xl font-extrabold uppercase leading-none tracking-[0.03em]">Escríbenos</span>
-                        <span class="mt-1 block text-[10px] uppercase tracking-[0.18em] text-papel">WhatsApp · {{ config('gym.whatsapp_display') }}</span>
+                        <span class="mt-1 block text-[12px] uppercase tracking-[0.18em] text-papel">WhatsApp · {{ config('gym.whatsapp_display') }}</span>
                     </span>
                 </a>
             </div>
 
             <div class="grid gap-8 sm:grid-cols-2 lg:pt-2">
                 <div>
-                    <p class="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-papel/75">
+                    <p class="flex items-center gap-2 text-[12px] uppercase tracking-[0.2em] text-papel/75">
                         <x-icon name="pin" class="h-4 w-4" />
                         Dirección
                     </p>
-                    <p class="mt-2.5 text-[16px] leading-snug">{{ config('gym.address') }}</p>
+                    <p class="mt-2.5 text-[18px] leading-snug">{{ config('gym.address') }}</p>
                     <a
                         href="{{ config('gym.maps_url') }}"
-                        class="mt-2.5 inline-flex items-center gap-1.5 border-b border-papel/40 pb-0.5 text-[10px] uppercase tracking-[0.16em] transition-colors hover:border-papel"
+                        class="mt-2.5 inline-flex items-center gap-1.5 border-b border-papel/40 pb-0.5 text-[14px] uppercase tracking-[0.16em] transition-colors hover:border-papel"
                     >
                         Cómo llegar
                         <x-icon name="arrow" class="h-3.5 w-3.5" />
@@ -423,11 +423,11 @@
                 </div>
 
                 <div>
-                    <p class="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-papel/75">
+                    <p class="flex items-center gap-2 text-[12px] uppercase tracking-[0.2em] text-papel/75">
                         <x-icon name="clock" class="h-4 w-4" />
                         Horario
                     </p>
-                    <ul class="mt-2.5 space-y-1 text-[13px] leading-snug">
+                    <ul class="mt-2.5 space-y-1 text-[16px] leading-snug">
                         <li>{{ $weekdays['label'] }} · {{ $weekdays['open'] }}–{{ $weekdays['close'] }}</li>
                         <li>{{ $saturday['label'] }} · {{ $saturday['open'] }}–{{ $saturday['close'] }}</li>
                         <li class="text-papel/70">Domingo cerrado</li>

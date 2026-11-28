@@ -51,13 +51,13 @@
                     Entrenadores<br>en Huancayo.
                 </h1>
 
-                <p class="border-2 border-tinta px-2.5 py-1.5 text-[10px] uppercase tracking-[0.2em]">
+                <p class="border-2 border-tinta px-2.5 py-1.5 text-[12px] uppercase tracking-[0.2em]">
                     Equipo de demostración
                 </p>
             </div>
 
             <div class="mt-4 flex flex-wrap items-center justify-between gap-5">
-                <p class="max-w-[54ch] text-[13px] leading-relaxed text-tinta/80">
+                <p class="max-w-[54ch] text-[16px] leading-relaxed text-tinta/80">
                     Cuatro roles, una sola forma de enseñar: rutina inicial, opciones suaves y cero venta de suplementos.
                 </p>
 
@@ -69,15 +69,15 @@
                     <x-icon name="whatsapp" class="h-6 w-6" />
                     <span>
                         <span class="block font-display text-lg font-extrabold uppercase leading-none tracking-[0.03em]">Reservar una visita</span>
-                        <span class="mt-0.5 block text-[9px] uppercase tracking-[0.16em] text-papel">WhatsApp · {{ config('gym.whatsapp_display') }}</span>
+                        <span class="mt-0.5 block text-[12px] uppercase tracking-[0.16em] text-papel">WhatsApp · {{ config('gym.whatsapp_display') }}</span>
                     </span>
                 </a>
             </div>
 
             <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach ($roles as $role)
-                    <article class="flex min-h-[340px] flex-col border-[3px] border-tinta bg-papel p-4 lg:min-h-[438px]">
-                        <p class="text-[9px] uppercase tracking-[0.2em] text-tinta/70">{{ $role['room'] }}</p>
+                    <article class="flex min-h-[240px] flex-col border-[3px] border-tinta bg-papel p-4 sm:min-h-[300px] lg:min-h-[438px]">
+                        <p class="text-[12px] uppercase tracking-[0.2em] text-tinta/70">{{ $role['room'] }}</p>
 
                         <p class="mt-1 font-display text-[clamp(7rem,14vw,12.75rem)] font-extrabold leading-[0.78] tracking-[-0.02em]">
                             {{ $role['initial'] }}
@@ -87,9 +87,9 @@
                             {{ $role['name'] }}
                         </h2>
 
-                        <p class="mt-1.5 text-[11px] leading-snug text-tinta/75">{{ $role['task'] }}</p>
+                        <p class="mt-1.5 text-[15px] leading-snug text-tinta/75">{{ $role['task'] }}</p>
 
-                        <p class="mt-auto border-t-2 border-tinta pt-2 text-[9px] font-bold uppercase leading-relaxed tracking-[0.12em]">
+                        <p class="mt-auto border-t-2 border-tinta pt-2 text-[14px] font-bold uppercase leading-relaxed tracking-[0.12em]">
                             {{ $role['shift'] }}<span class="block font-normal text-tinta/65">{{ $role['when'] }}</span>
                         </p>
                     </article>
@@ -101,12 +101,12 @@
     {{-- La promesa, al pie del muro --}}
     <section class="on-dark bg-tinta text-papel">
         <div class="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-3 px-5 py-4">
-            <p class="text-[10px] uppercase tracking-[0.16em]">
+            <p class="text-[14px] uppercase tracking-[0.16em]">
                 <span class="font-bold text-esmalte">La rutina inicial va incluida</span> · no hay venta de suplementos
             </p>
             <a
                 href="{{ route('classes') }}"
-                class="inline-flex items-center gap-1.5 border-b border-esmalte pb-0.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-esmalte transition-colors hover:border-papel hover:text-papel"
+                class="inline-flex items-center gap-1.5 border-b border-esmalte pb-0.5 text-[14px] font-semibold uppercase tracking-[0.18em] text-esmalte transition-colors hover:border-papel hover:text-papel"
             >
                 Ver clases
                 <x-icon name="arrow" class="h-3.5 w-3.5" />
