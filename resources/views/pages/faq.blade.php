@@ -30,7 +30,7 @@
                     <x-icon name="whatsapp" class="h-6 w-6" />
                     <span>
                         <span class="block font-display text-lg font-extrabold uppercase leading-none tracking-[0.03em]">Escribir por WhatsApp</span>
-                        <span class="mt-0.5 block text-[9px] uppercase tracking-[0.16em] text-papel/85">{{ config('gym.whatsapp_display') }}</span>
+                        <span class="mt-0.5 block text-[9px] uppercase tracking-[0.16em] text-papel">{{ config('gym.whatsapp_display') }}</span>
                     </span>
                 </a>
             </div>

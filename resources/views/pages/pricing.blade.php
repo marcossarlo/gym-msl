@@ -49,17 +49,17 @@
                             <span class="w-1/2"></span>
                         </div>
 
-                        <p class="text-[9px] uppercase tracking-[0.22em] opacity-70">{{ $plan['plate'] }}</p>
+                        <p @class(['text-[9px] uppercase tracking-[0.22em]', 'opacity-70' => ! $isFeatured])>{{ $plan['plate'] }}</p>
 
                         <h2 id="plan-name-{{ $plan['slug'] }}" class="mt-1 font-display text-[clamp(2.5rem,4vw,3.5rem)] font-extrabold uppercase leading-[0.9]">
                             {{ $plan['name'] }}
                         </h2>
 
                         <p class="mt-3 flex items-baseline gap-2">
-                            <span class="text-[10px] uppercase tracking-[0.16em] opacity-70">S/</span>
+                            <span @class(['text-[10px] uppercase tracking-[0.16em]', 'opacity-70' => ! $isFeatured])>S/</span>
                             <span class="font-display text-[clamp(4.5rem,10vw,5.75rem)] font-extrabold leading-[0.9] tabular-nums">{{ $plan['price'] }}</span>
                         </p>
-                        <p class="mt-1 text-[10px] uppercase tracking-[0.18em] opacity-70">{{ $plan['unit'] }}</p>
+                        <p @class(['mt-1 text-[10px] uppercase tracking-[0.18em]', 'opacity-70' => ! $isFeatured])>{{ $plan['unit'] }}</p>
 
                         <ul class="mt-5 text-[13px] leading-snug">
                             @foreach ($plan['includes'] as $item)
@@ -75,10 +75,9 @@
                                 'border-tinta bg-tinta text-papel hover:border-papel hover:bg-papel hover:text-rojo focus-visible:outline-papel' => $isFeatured,
                                 'border-rojo bg-rojo text-papel hover:border-rojo-hondo hover:bg-rojo-hondo' => $isSuelta,
                             ])
-                            aria-label="{{ $plan['cta'] }}: {{ $plan['name'] }}, por WhatsApp"
                         >
                             <span>{{ $plan['cta'] }}</span>
-                            <span>WhatsApp</span>
+                            <span>WhatsApp<span class="sr-only"> · {{ $plan['name'] }}</span></span>
                         </a>
 
                         <span aria-hidden="true" class="absolute bottom-[72px] right-3 h-9 w-2 bg-current opacity-50"></span>

@@ -104,13 +104,12 @@
                     id="reservar-prueba"
                     href="{{ $trialUrl }}"
                     class="flex items-center justify-between gap-3 border-t-[3px] border-dashed border-tinta bg-rojo px-5 py-2.5 text-papel transition-colors hover:bg-rojo-hondo focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-tinta md:px-8"
-                    aria-label="Reservar la primera visita por WhatsApp"
                 >
                     <span>
                         <span class="block font-display text-[clamp(1.125rem,2vw,1.625rem)] font-extrabold uppercase leading-none tracking-[0.03em]">
                             Reservar mi primera visita
                         </span>
-                        <span class="mt-1 block text-[9px] uppercase tracking-[0.18em] text-papel/85">
+                        <span class="mt-1 block text-[9px] uppercase tracking-[0.18em] text-papel">
                             WhatsApp · {{ config('gym.whatsapp_display') }}
                         </span>
                     </span>

@@ -94,13 +94,14 @@
                                     <a
                                         href="{{ $whatsapp.urlencode($class['message']) }}"
                                         class="-mx-5 -mb-5 flex items-end justify-between gap-3 border-t-[3px] border-dashed border-tinta bg-rojo px-5 pb-3 pt-2.5 text-papel transition-colors group-hover:border-solid group-hover:bg-rojo-hondo focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-tinta lg:-mx-6 lg:-mb-6 lg:px-6"
-                                        aria-label="Reservar {{ $class['name'] }} por WhatsApp"
                                     >
                                         <span>
                                             <span class="block font-display text-xl font-extrabold uppercase leading-none tracking-[0.03em]">Reservar</span>
-                                            <span class="mt-0.5 block text-[9px] uppercase tracking-[0.16em] text-papel/85">WhatsApp</span>
+                                            <span class="mt-0.5 block text-[9px] uppercase tracking-[0.16em] text-papel">WhatsApp</span>
                                         </span>
-                                        <span class="border-b border-papel/70 pb-0.5 text-[9px] font-semibold uppercase tracking-[0.18em]">Escríbenos</span>
+                                        <span class="border-b border-papel/70 pb-0.5 text-[9px] font-semibold uppercase tracking-[0.18em]">
+                                            Escríbenos<span class="sr-only"> · {{ $class['name'] }}</span>
+                                        </span>
                                     </a>
                                 </div>
                             </article>

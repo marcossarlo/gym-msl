@@ -34,6 +34,7 @@
                     @foreach (config('gym.primary_navigation') as $routeName => $label)
                         <a
                             href="{{ route($routeName) }}"
+                            @if (request()->routeIs($routeName)) aria-current="page" @endif
                             @class([
                                 'text-esmalte' => request()->routeIs($routeName),
                                 'text-papel/70 transition-colors hover:text-papel' => ! request()->routeIs($routeName),

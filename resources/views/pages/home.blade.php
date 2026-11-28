@@ -75,7 +75,7 @@
                 >
                     <span>
                         <span class="block font-display text-[27px] font-extrabold uppercase leading-none tracking-[0.03em]">Escríbenos</span>
-                        <span class="mt-1 block text-[10px] uppercase tracking-[0.18em] text-papel/85">WhatsApp · {{ config('gym.whatsapp_display') }}</span>
+                        <span class="mt-1 block text-[10px] uppercase tracking-[0.18em] text-papel">WhatsApp · {{ config('gym.whatsapp_display') }}</span>
                     </span>
                     <x-icon name="whatsapp" class="h-7 w-7" />
                 </a>
@@ -154,7 +154,7 @@
                 >
                     <span>
                         <span class="block font-display text-[27px] font-extrabold uppercase leading-none tracking-[0.03em]">Escríbenos</span>
-                        <span class="mt-1 block text-[10px] uppercase tracking-[0.18em] text-papel/85">WhatsApp · {{ config('gym.whatsapp_display') }}</span>
+                        <span class="mt-1 block text-[10px] uppercase tracking-[0.18em] text-papel">WhatsApp · {{ config('gym.whatsapp_display') }}</span>
                     </span>
                     <x-icon name="whatsapp" class="h-8 w-8" />
                 </a>
@@ -272,7 +272,7 @@
 
                 <div class="border-[3px] border-tinta bg-rojo p-5 text-papel">
                     <h3 class="font-display text-2xl font-extrabold uppercase leading-none">La primera visita es gratis</h3>
-                    <p class="mt-3 text-[13px] leading-relaxed text-papel/85">
+                    <p class="mt-3 text-[13px] leading-relaxed text-papel">
                         Ven a la hora que puedas, prueba la sala y decide después. No anotamos tu número para llamarte.
                     </p>
                     <a
