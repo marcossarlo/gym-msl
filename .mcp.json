@@ -1,10 +1,9 @@
 {
     "mcpServers": {
         "laravel-boost": {
-            "command": "wsl.exe",
+            "command": ".runtime/bin/php",
             "args": [
-                "/home/marcossarlo/courses/raiola/vibecoding-laravel/.runtime/php/php",
-                "/home/marcossarlo/courses/raiola/vibecoding-laravel/artisan",
+                "artisan",
                 "boost:mcp"
             ]
         },

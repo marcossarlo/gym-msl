@@ -5,9 +5,8 @@
             "laravel-boost": {
                 "type": "local",
                 "command": [
-                    "wsl.exe",
-                    "/home/marcossarlo/courses/raiola/vibecoding-laravel/.runtime/php/php",
-                    "/home/marcossarlo/courses/raiola/vibecoding-laravel/artisan",
+                    ".runtime/bin/php",
+                    "artisan",
                     "boost:mcp"
                 ]
             },
