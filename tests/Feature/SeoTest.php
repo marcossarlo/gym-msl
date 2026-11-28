@@ -3,28 +3,12 @@
 namespace Tests\Feature;
 
 use PHPUnit\Framework\Attributes\DataProvider;
+use Tests\Concerns\ProvidesPageRoutes;
 use Tests\TestCase;
 
 class SeoTest extends TestCase
 {
-    /**
-     * @return array<string, array{string}>
-     */
-    public static function pageRoutes(): array
-    {
-        return [
-            'inicio' => ['home'],
-            'clases' => ['classes'],
-            'horario' => ['schedule'],
-            'tarifas' => ['pricing'],
-            'instalaciones' => ['facilities'],
-            'equipo' => ['team'],
-            'nosotros' => ['about'],
-            'contacto' => ['contact'],
-            'prueba gratis' => ['trial'],
-            'faq' => ['faq'],
-        ];
-    }
+    use ProvidesPageRoutes;
 
     #[DataProvider('pageRoutes')]
     public function test_page_has_unique_on_page_seo(string $routeName): void
@@ -69,7 +53,7 @@ class SeoTest extends TestCase
         foreach (self::pageRoutes() as [$routeName]) {
             $html = $this->get(route($routeName))->getContent();
 
-            preg_match('#<script type="application/ld\+json">(.*?)</script>#s', $html, $matches);
+            preg_match('#<script type="application/ld\+json"[^>]*>(.*?)</script>#s', $html, $matches);
 
             $this->assertNotEmpty($matches, "La página {$routeName} debe incluir JSON-LD.");
 
@@ -79,6 +63,20 @@ class SeoTest extends TestCase
             $this->assertSame('https://schema.org', $data['@context']);
             $this->assertContains('ExerciseGym', array_column($data['@graph'], '@type'));
         }
+    }
+
+    public function test_price_range_uses_only_recurring_plans(): void
+    {
+        $html = $this->get(route('home'))->getContent();
+
+        preg_match('#<script type="application/ld\+json"[^>]*>(.*?)</script>#s', $html, $matches);
+
+        $this->assertNotEmpty($matches);
+
+        $graph = json_decode($matches[1], true)['@graph'];
+        $business = collect($graph)->firstWhere('@type', 'ExerciseGym');
+
+        $this->assertSame('S/ 80 - S/ 210', $business['priceRange']);
     }
 
     public function test_faq_page_includes_faq_structured_data(): void

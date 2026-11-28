@@ -30,16 +30,22 @@
         ],
     ];
 
-    $prices = collect($gym['plans'])->pluck('price');
+    $prices = collect($gym['plans'])
+        ->filter(fn (array $plan): bool => $plan['recurring'] ?? false)
+        ->pluck('price');
+
+    if ($prices->isEmpty()) {
+        $prices = collect($gym['plans'])->pluck('price');
+    }
 
     $business = [
         '@type' => 'ExerciseGym',
         '@id' => $homeUrl.'#gimnasio',
         'name' => $siteName,
-        'alternateName' => 'GyM mSL Huancayo',
+        'alternateName' => $siteName.' '.$gym['locality'],
         'url' => $homeUrl,
         'description' => $gym['description'],
-        'image' => asset('images/salas/sala-musculacion.webp'),
+        'image' => asset($seo['image']),
         'telephone' => '+'.$gym['whatsapp'],
         'priceRange' => 'S/ '.$prices->min().' - S/ '.$prices->max(),
         'currenciesAccepted' => 'PEN',
@@ -165,4 +171,4 @@
 <meta name="twitter:image" content="{{ $imageUrl }}">
 <meta name="twitter:image:alt" content="{{ $seo['image_alt'] }}">
 
-<script type="application/ld+json">{!! $jsonLd !!}</script>
+<script type="application/ld+json"@if (request()->attributes->has('csp-nonce')) nonce="{{ request()->attributes->get('csp-nonce') }}"@endif>{!! $jsonLd !!}</script>
