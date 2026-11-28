@@ -62,25 +62,30 @@ typography:
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.625
+  lead:
+    fontFamily: "Archivo, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: 1.625
   body-sm:
     fontFamily: "Archivo, sans-serif"
-    fontSize: "0.8125rem"
+    fontSize: "0.9375rem"
     fontWeight: 400
-    lineHeight: 1.45
+    lineHeight: 1.55
   caption:
     fontFamily: "Archivo, sans-serif"
-    fontSize: "0.6875rem"
+    fontSize: "0.875rem"
     fontWeight: 400
-    lineHeight: 1.35
+    lineHeight: 1.45
   label:
     fontFamily: "Archivo, sans-serif"
-    fontSize: "0.625rem"
+    fontSize: "0.75rem"
     fontWeight: 500
     lineHeight: 1.4
     letterSpacing: "0.18em"
   label-sm:
     fontFamily: "Archivo, sans-serif"
-    fontSize: "0.5625rem"
+    fontSize: "0.75rem"
     fontWeight: 500
     lineHeight: 1.4
     letterSpacing: "0.22em"
@@ -194,10 +199,10 @@ Paleta de esmalte y tinta: un amarillo de pared, un negro de rótulo, un rojo de
 - **Title sm** (700, 1.25rem, 1.0, 0.05em): rótulos de zona, cabeceras de día en el horario y subtítulos de panel.
 - **Price** (800, 3.25rem, 1.0): cifra del tarifario completo. **Price sm** (2.625rem) es la misma cifra dentro del panel de portada. Ambas con numerales tabulares y el prefijo `S/` a 10px.
 - **Body** (400, 1rem, 1.625): texto corrido, con líneas de 44–46 caracteres.
-- **Body sm** (400, 0.8125rem, 1.45): resúmenes de plan, listas de inclusión y notas al pie del tarifario.
-- **Caption** (400, 0.6875rem, 1.35): detalle de zona y metadatos sobre fondo oscuro.
-- **Label** (500, 0.625rem, 1.4, 0.18em, mayúsculas): navegación, botones, marcas de demostración y estado abierto/cerrado.
-- **Label sm** (500, 0.5625rem, 1.4, 0.22em, mayúsculas): cabecera del panel de tarifario, rótulo de sala, eje y sala del horario. Es el piso del sistema: no existe texto menor a 9px.
+- **Body sm** (400, 0.9375rem, 1.55): resúmenes de plan, listas de inclusión y notas al pie del tarifario.
+- **Caption** (400, 0.875rem, 1.45): detalle de zona y metadatos sobre fondo oscuro.
+- **Label** (500, 0.75rem, 1.4, 0.18em, mayúsculas): navegación, botones, marcas de demostración y estado abierto/cerrado.
+- **Label sm** (500, 0.75rem, 1.4, 0.22em, mayúsculas): cabecera del panel de tarifario, rótulo de sala, eje y sala del horario. Es el piso del sistema: no existe texto menor a 12px.
 
 ### Named Rules
 **The Poster Caps Rule.** La display siempre va en mayúsculas; no existe display en caja baja ni en cursiva.

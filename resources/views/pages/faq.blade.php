@@ -12,13 +12,13 @@
                     Preguntas frecuentes<br>del gimnasio.
                 </h1>
 
-                <p class="border-2 border-tinta px-2.5 py-1.5 text-[10px] uppercase tracking-[0.2em]">
+                <p class="border-2 border-tinta px-2.5 py-1.5 text-[12px] uppercase tracking-[0.2em]">
                     Precios y políticas de demostración
                 </p>
             </div>
 
             <div class="mt-5 flex flex-wrap items-end justify-between gap-5">
-                <p class="max-w-[52ch] text-[16px] leading-relaxed text-tinta/80">
+                <p class="max-w-[52ch] text-[18px] leading-relaxed text-tinta/80">
                     Lo que más nos preguntan, con la respuesta completa. Si falta algo, escríbenos.
                 </p>
 
@@ -30,7 +30,7 @@
                     <x-icon name="whatsapp" class="h-6 w-6" />
                     <span>
                         <span class="block font-display text-lg font-extrabold uppercase leading-none tracking-[0.03em]">Escribir por WhatsApp</span>
-                        <span class="mt-0.5 block text-[9px] uppercase tracking-[0.16em] text-papel">{{ config('gym.whatsapp_display') }}</span>
+                        <span class="mt-0.5 block text-[12px] uppercase tracking-[0.16em] text-papel">{{ config('gym.whatsapp_display') }}</span>
                     </span>
                 </a>
             </div>
@@ -42,12 +42,12 @@
         <div class="mx-auto grid max-w-[1200px] gap-10 px-5 py-12 lg:grid-cols-[200px_1fr] lg:gap-12">
             <aside class="hidden lg:block">
                 <div class="sticky top-[90px]">
-                    <p class="text-[9px] font-semibold uppercase tracking-[0.2em] text-tinta/70">En esta hoja</p>
+                    <p class="text-[12px] font-semibold uppercase tracking-[0.2em] text-tinta/70">En esta hoja</p>
                     <nav class="mt-3 grid gap-0" aria-label="Temas de las preguntas">
                         @foreach (config('gym.faq') as $group)
                             <a
                                 href="#{{ $group['id'] }}"
-                                class="border-t border-tinta/20 py-2 text-[11px] font-medium uppercase tracking-[0.16em] transition-colors hover:border-rojo"
+                                class="border-t border-tinta/20 py-2 text-[14px] font-medium uppercase tracking-[0.16em] transition-colors hover:border-rojo"
                             >
                                 {{ $group['title'] }}
                             </a>
@@ -65,7 +65,7 @@
                             </h2>
                             <a
                                 href="{{ route($group['link']['route']) }}"
-                                class="inline-flex items-center gap-1 border-b border-tinta pb-0.5 text-[9px] font-semibold uppercase tracking-[0.16em] transition-colors hover:border-rojo"
+                                class="inline-flex items-center gap-1 border-b border-tinta pb-0.5 text-[14px] font-semibold uppercase tracking-[0.16em] transition-colors hover:border-rojo"
                             >
                                 {{ $group['link']['label'] }}
                                 <x-icon name="arrow" class="h-3 w-3" />
@@ -78,7 +78,7 @@
                                     <dt class="font-display text-xl font-bold uppercase leading-none tracking-[0.03em]">
                                         {{ $item['q'] }}
                                     </dt>
-                                    <dd class="mt-2 max-w-[68ch] text-[16px] leading-relaxed text-tinta/80">
+                                    <dd class="mt-2 max-w-[68ch] text-[18px] leading-relaxed text-tinta/80">
                                         {{ $item['a'] }}
                                     </dd>
                                 </div>
@@ -97,7 +97,7 @@
                 <h2 class="font-display text-[clamp(2.6rem,5vw,4rem)] font-extrabold uppercase leading-[0.88]">
                     ¿Falta<br>tu pregunta?
                 </h2>
-                <p class="mt-5 max-w-[44ch] text-[16px] leading-relaxed text-papel/80">
+                <p class="mt-5 max-w-[44ch] text-[18px] leading-relaxed text-papel/80">
                     Escríbenos y te contestamos desde el local, entre clase y clase. Si la respuesta ya está en otra
                     página, te pasamos el dato exacto.
                 </p>
@@ -109,18 +109,18 @@
                     <x-icon name="whatsapp" class="h-7 w-7" />
                     <span>
                         <span class="block font-display text-2xl font-extrabold uppercase leading-none tracking-[0.03em]">Preguntar</span>
-                        <span class="mt-1 block text-[10px] uppercase tracking-[0.18em] text-papel">WhatsApp · {{ config('gym.whatsapp_display') }}</span>
+                        <span class="mt-1 block text-[12px] uppercase tracking-[0.18em] text-papel">WhatsApp · {{ config('gym.whatsapp_display') }}</span>
                     </span>
                 </a>
             </div>
 
             <div class="lg:pt-2">
-                <p class="text-[10px] uppercase tracking-[0.2em] text-papel/75">Lo que ya está resuelto</p>
+                <p class="text-[12px] uppercase tracking-[0.2em] text-papel/75">Lo que ya está resuelto</p>
                 <nav class="mt-4 grid gap-0" aria-label="Páginas con más información">
                     @foreach (['pricing' => 'Tarifas y formas de pago', 'schedule' => 'Horario completo', 'classes' => 'Clases y qué llevar', 'contact' => 'Dirección y cómo llegar'] as $routeName => $label)
                         <a
                             href="{{ route($routeName) }}"
-                            class="flex items-center justify-between gap-3 border-t border-papel/20 py-2.5 text-[11px] uppercase tracking-[0.12em] transition-colors hover:border-esmalte hover:text-esmalte"
+                            class="flex items-center justify-between gap-3 border-t border-papel/20 py-2.5 text-[14px] uppercase tracking-[0.12em] transition-colors hover:border-esmalte hover:text-esmalte"
                         >
                             {{ $label }}
                             <x-icon name="arrow" class="h-3.5 w-3.5" />

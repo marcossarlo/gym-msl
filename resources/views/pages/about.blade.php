@@ -18,13 +18,13 @@
                     Gimnasio de barrio<br>en Huancayo.
                 </h1>
 
-                <p class="border-2 border-tinta px-2.5 py-1.5 text-[10px] uppercase tracking-[0.2em]">
+                <p class="border-2 border-tinta px-2.5 py-1.5 text-[12px] uppercase tracking-[0.2em]">
                     Historia de demostración
                 </p>
             </div>
 
             <div class="mt-4 flex flex-wrap items-center justify-between gap-5">
-                <p class="max-w-[56ch] text-[13px] leading-relaxed text-tinta/80">
+                <p class="max-w-[56ch] text-[16px] leading-relaxed text-tinta/80">
                     Por qué existe este gimnasio, en una hoja. Sin fechas, sin cifras de socios y sin resultados prometidos.
                 </p>
 
@@ -36,7 +36,7 @@
                     <x-icon name="whatsapp" class="h-6 w-6" />
                     <span>
                         <span class="block font-display text-lg font-extrabold uppercase leading-none tracking-[0.03em]">Reservar una visita</span>
-                        <span class="mt-0.5 block text-[9px] uppercase tracking-[0.16em] text-papel">WhatsApp · {{ config('gym.whatsapp_display') }}</span>
+                        <span class="mt-0.5 block text-[12px] uppercase tracking-[0.16em] text-papel">WhatsApp · {{ config('gym.whatsapp_display') }}</span>
                     </span>
                 </a>
             </div>
@@ -47,23 +47,23 @@
                         class="px-6 py-5"
                         style="background-image: repeating-linear-gradient(to bottom, transparent 0 26px, rgba(22,19,15,.10) 26px 27px)"
                     >
-                        <p class="text-[9px] uppercase tracking-[0.2em] text-tinta/60">Cuaderno de la sala</p>
+                        <p class="text-[12px] uppercase tracking-[0.2em] text-tinta/60">Cuaderno de la sala</p>
 
                         <h2 class="mt-1 border-b-2 border-tinta pb-1.5 font-display text-[27px] font-extrabold uppercase leading-none tracking-[0.03em]">
                             El barrio
                         </h2>
 
-                        <p class="mt-2.5 text-[12.5px] leading-relaxed text-tinta/80">
+                        <p class="mt-2.5 text-[15px] leading-relaxed text-tinta/80">
                             Un gimnasio de barrio no necesita vitrina. Necesita una sala abierta, un precio claro y
                             alguien que te enseñe.
                         </p>
-                        <p class="mt-2.5 text-[12.5px] leading-relaxed text-tinta/80">
+                        <p class="mt-2.5 text-[15px] leading-relaxed text-tinta/80">
                             Estamos a media cuadra del mercado. La reja se queda abierta hasta el cierre.
                         </p>
-                        <p class="mt-2.5 text-[12.5px] leading-relaxed text-tinta/80">
+                        <p class="mt-2.5 text-[15px] leading-relaxed text-tinta/80">
                             No hay sala premium ni suplementos en el mostrador. Todo lo que hay es lo que ves.
                         </p>
-                        <p class="mt-2.5 text-[12.5px] leading-relaxed text-tinta/80">
+                        <p class="mt-2.5 text-[15px] leading-relaxed text-tinta/80">
                             La mayoría llega caminando. Algunos vuelven después de años; otros entran por primera vez y
                             no saben qué ponerse. Para eso está la sala.
                         </p>
@@ -73,25 +73,25 @@
                         class="flex flex-col border-t-[3px] border-tinta/25 px-6 py-5 lg:border-l-[3px] lg:border-t-0"
                         style="background-image: repeating-linear-gradient(to bottom, transparent 0 26px, rgba(22,19,15,.10) 26px 27px)"
                     >
-                        <p class="text-[9px] uppercase tracking-[0.2em] text-tinta/60">{{ config('gym.name') }} · Huancayo</p>
+                        <p class="text-[12px] uppercase tracking-[0.2em] text-tinta/60">{{ config('gym.name') }} · Huancayo</p>
 
                         <h2 class="mt-1 border-b-2 border-tinta pb-1.5 font-display text-[27px] font-extrabold uppercase leading-none tracking-[0.03em]">
                             La sala
                         </h2>
 
-                        <p class="mt-2.5 text-[12.5px] leading-relaxed text-tinta/80">
+                        <p class="mt-2.5 text-[15px] leading-relaxed text-tinta/80">
                             Una sola cuota: musculación, funcional, spinning y baile. La rutina inicial va incluida.
                             La primera visita no se cobra.
                         </p>
-                        <p class="mt-2.5 text-[12.5px] leading-relaxed text-tinta/80">
+                        <p class="mt-2.5 text-[15px] leading-relaxed text-tinta/80">
                             Si vienes por primera vez, te mostramos la sala y el vestuario antes de que pagues nada.
                         </p>
 
                         <div class="mt-4 border-t-2 border-tinta pt-2">
-                            <p class="text-[9px] uppercase tracking-[0.18em] text-tinta/60">Lo que no hacemos</p>
+                            <p class="text-[12px] uppercase tracking-[0.18em] text-tinta/60">Lo que no hacemos</p>
                             <ul class="mt-1.5 space-y-1">
                                 @foreach ($refusals as $refusal)
-                                    <li class="flex items-start gap-2 text-[11px] leading-snug text-tinta/80">
+                                    <li class="flex items-start gap-2 text-[15px] leading-snug text-tinta/80">
                                         <span aria-hidden="true" class="mt-1.5 h-1.5 w-1.5 shrink-0 bg-tinta"></span>
                                         <span>{{ $refusal }}</span>
                                     </li>
@@ -101,7 +101,7 @@
 
                         <a
                             href="{{ route('pricing') }}"
-                            class="mt-auto inline-flex w-fit items-center gap-1.5 border-b-2 border-rojo pb-0.5 pt-4 text-[9px] font-semibold uppercase tracking-[0.16em] text-tinta transition-colors hover:border-tinta"
+                            class="mt-auto inline-flex w-fit items-center gap-1.5 border-b-2 border-rojo pb-0.5 pt-4 text-[14px] font-semibold uppercase tracking-[0.16em] text-tinta transition-colors hover:border-tinta"
                         >
                             Ver tarifas
                             <x-icon name="arrow" class="h-3 w-3" />
@@ -115,12 +115,12 @@
     {{-- La primera visita --}}
     <section class="on-dark bg-tinta text-papel">
         <div class="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-3 px-5 py-4">
-            <p class="text-[10px] uppercase tracking-[0.16em]">
+            <p class="text-[12px] uppercase tracking-[0.16em]">
                 <span class="font-bold text-esmalte">La primera visita no se cobra</span> · sin inscripción ni matrícula
             </p>
             <a
                 href="{{ route('classes') }}"
-                class="inline-flex items-center gap-1.5 border-b border-esmalte pb-0.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-esmalte transition-colors hover:border-papel hover:text-papel"
+                class="inline-flex items-center gap-1.5 border-b border-esmalte pb-0.5 text-[14px] font-semibold uppercase tracking-[0.18em] text-esmalte transition-colors hover:border-papel hover:text-papel"
             >
                 Ver clases
                 <x-icon name="arrow" class="h-3.5 w-3.5" />
