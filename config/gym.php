@@ -5,6 +5,7 @@ return [
     'description' => 'Gimnasio de barrio en Huancayo: musculación con acompañamiento y clases grupales. Tarifario completo, sin matrícula.',
     'whatsapp' => '51999999999',
     'whatsapp_display' => '999 999 999',
+    'whatsapp_message' => 'Hola, quiero reservar la clase de prueba en GyM mSL.',
     'address' => 'Jr. Ejemplo 123, Huancayo',
     'address_street' => 'Jr. Ejemplo 123',
     'locality' => 'Huancayo',
@@ -12,6 +13,16 @@ return [
     'country' => 'PE',
     'maps_url' => 'https://www.google.com/maps/search/?api=1&query=Huancayo%2C%20Per%C3%BA',
     'timezone' => 'America/Lima',
+
+    /**
+     * Valores de demostración que deben reemplazarse antes de publicar.
+     * `php artisan gym:verify-placeholders` falla mientras sigan presentes.
+     */
+    'placeholders' => [
+        'whatsapp' => '51999999999',
+        'whatsapp_display' => '999 999 999',
+        'address_street' => 'Jr. Ejemplo 123',
+    ],
 
     'navigation' => [
         'home' => 'Inicio',
@@ -36,16 +47,19 @@ return [
     'hours' => [
         'weekdays' => [
             'label' => 'Lunes a viernes',
+            'short' => 'L–V',
             'open' => '06:00',
             'close' => '22:00',
         ],
         'saturday' => [
             'label' => 'Sábado',
+            'short' => 'S',
             'open' => '07:00',
             'close' => '14:00',
         ],
         'sunday' => [
             'label' => 'Domingo',
+            'short' => 'D',
             'open' => null,
             'close' => null,
         ],
@@ -66,6 +80,7 @@ return [
                 'Rutina inicial armada con un entrenador',
             ],
             'featured' => false,
+            'recurring' => true,
         ],
         [
             'slug' => 'trimestral',
@@ -81,6 +96,7 @@ return [
                 'Seguimiento de la rutina cada mes',
             ],
             'featured' => true,
+            'recurring' => true,
         ],
         [
             'slug' => 'clase-suelta',
@@ -96,6 +112,7 @@ return [
                 'Puedes venir a probar una vez gratis',
             ],
             'featured' => false,
+            'recurring' => false,
         ],
     ],
 

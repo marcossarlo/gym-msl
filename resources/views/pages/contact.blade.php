@@ -13,17 +13,17 @@
 
     $status = match (true) {
         $isOpen => 'Abierto ahora · cerramos a las '.$closeAt,
-        $isSunday => 'Cerrado · abrimos el lunes a las 6:00',
+        $isSunday => 'Cerrado · abrimos el lunes a las '.$weekdays['open'],
         $now->format('H:i') < $openAt => 'Cerrado · abrimos hoy a las '.$openAt,
-        $isSaturday => 'Cerrado · abrimos el lunes a las 6:00',
-        default => 'Cerrado · abrimos mañana a las '.($now->isFriday() ? '7:00' : '6:00'),
+        $isSaturday => 'Cerrado · abrimos el lunes a las '.$weekdays['open'],
+        default => 'Cerrado · abrimos mañana a las '.($now->isFriday() ? $saturday['open'] : $weekdays['open']),
     };
 
     $entrada = collect(config('gym.zones'))->firstWhere('scene', 'entrada');
 
     $whatsapp = 'https://wa.me/'.config('gym.whatsapp').'?text=';
-    $contactUrl = $whatsapp.urlencode('Hola, quiero consultar por el gimnasio en GyM mSL.');
-    $trialUrl = $whatsapp.urlencode('Hola, quiero reservar la clase de prueba gratis en GyM mSL.');
+    $contactUrl = $whatsapp.urlencode('Hola, quiero consultar por el gimnasio en '.config('gym.name').'.');
+    $trialUrl = $whatsapp.urlencode('Hola, quiero reservar la clase de prueba gratis en '.config('gym.name').'.');
 @endphp
 
 <x-layout>

@@ -1,6 +1,6 @@
 @php
     $whatsapp = 'https://wa.me/'.config('gym.whatsapp').'?text=';
-    $trialUrl = $whatsapp.urlencode('Hola, quiero reservar la clase de prueba gratis en GyM mSL.');
+    $trialUrl = $whatsapp.urlencode('Hola, quiero reservar la clase de prueba gratis en '.config('gym.name').'.');
     $weekdays = config('gym.hours.weekdays');
     $saturday = config('gym.hours.saturday');
 
@@ -27,7 +27,7 @@
                 class="mx-auto mt-3 max-w-[980px] border-[3px] border-tinta bg-papel shadow-[0_26px_44px_-32px_rgba(22,19,15,0.9)]"
             >
                 <div class="flex flex-wrap items-center justify-between gap-2 bg-tinta px-5 py-2.5 text-[9px] uppercase tracking-[0.22em] text-papel md:px-8">
-                    <span><span class="font-semibold text-esmalte">GyM mSL</span> · Huancayo</span>
+                    <span><span class="font-semibold text-esmalte">{{ config('gym.name') }}</span> · Huancayo</span>
                     <span class="text-papel/70">Invitación N.º 01</span>
                 </div>
 

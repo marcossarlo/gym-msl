@@ -1,8 +1,14 @@
 @php
     $whatsapp = 'https://wa.me/'.config('gym.whatsapp').'?text=';
-    $trialUrl = $whatsapp.urlencode('Hola, quiero reservar la clase de prueba gratis en GyM mSL.');
+    $trialUrl = $whatsapp.urlencode('Hola, quiero reservar la clase de prueba gratis en '.config('gym.name').'.');
     $weekdays = config('gym.hours.weekdays');
     $saturday = config('gym.hours.saturday');
+    $classWhen = fn (array $class): array => $class['slug'] === 'musculacion'
+        ? [
+            $weekdays['short'].' '.$weekdays['open'].'–'.$weekdays['close'],
+            $saturday['short'].' '.$saturday['open'].'–'.$saturday['close'],
+        ]
+        : $class['when'];
     $weekdaySlots = collect(config('gym.schedule.weekdays'))->map(fn (array $slot): string => ltrim($slot['start'], '0').' '.$slot['title']);
     $saturdaySlots = collect(config('gym.schedule.saturday'))->map(fn (array $slot): string => ltrim($slot['start'], '0').' '.$slot['title']);
     $steps = [
@@ -81,7 +87,7 @@
                                 </p>
 
                                 <p class="mt-3 border-t-2 border-tinta pt-2 text-[10px] font-semibold uppercase leading-relaxed tracking-[0.14em]">
-                                    @foreach ($class['when'] as $when)
+                                    @foreach ($classWhen($class) as $when)
                                         <span class="block">{{ $when }}</span>
                                     @endforeach
                                 </p>

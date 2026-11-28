@@ -1,6 +1,6 @@
 @php
     $whatsapp = 'https://wa.me/'.config('gym.whatsapp').'?text=';
-    $trialUrl = $whatsapp.urlencode('Hola, quiero reservar la clase de prueba gratis en GyM mSL.');
+    $trialUrl = $whatsapp.urlencode('Hola, quiero reservar la clase de prueba gratis en '.config('gym.name').'.');
     $refusals = [
         'No cobramos matrícula.',
         'No hay contrato anual.',
@@ -73,7 +73,7 @@
                         class="flex flex-col border-t-[3px] border-tinta/25 px-6 py-5 lg:border-l-[3px] lg:border-t-0"
                         style="background-image: repeating-linear-gradient(to bottom, transparent 0 26px, rgba(22,19,15,.10) 26px 27px)"
                     >
-                        <p class="text-[9px] uppercase tracking-[0.2em] text-tinta/60">GyM mSL · Huancayo</p>
+                        <p class="text-[9px] uppercase tracking-[0.2em] text-tinta/60">{{ config('gym.name') }} · Huancayo</p>
 
                         <h2 class="mt-1 border-b-2 border-tinta pb-1.5 font-display text-[27px] font-extrabold uppercase leading-none tracking-[0.03em]">
                             La sala

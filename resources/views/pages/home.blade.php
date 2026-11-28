@@ -13,14 +13,19 @@
 
     $status = match (true) {
         $isOpen => 'Abierto ahora · cerramos a las '.$closeAt,
-        $isSunday => 'Cerrado · abrimos el lunes a las 6:00',
+        $isSunday => 'Cerrado · abrimos el lunes a las '.$weekdays['open'],
         $now->format('H:i') < $openAt => 'Cerrado · abrimos hoy a las '.$openAt,
-        $isSaturday => 'Cerrado · abrimos el lunes a las 6:00',
-        default => 'Cerrado · abrimos mañana a las '.($now->isFriday() ? '7:00' : '6:00'),
+        $isSaturday => 'Cerrado · abrimos el lunes a las '.$weekdays['open'],
+        default => 'Cerrado · abrimos mañana a las '.($now->isFriday() ? $saturday['open'] : $weekdays['open']),
     };
 
-    $axisStart = 6 * 60;
-    $axisMinutes = 16 * 60;
+    $axisStart = (int) substr($weekdays['open'], 0, 2) * 60;
+    $axisEnd = (int) substr($weekdays['close'], 0, 2) * 60;
+    $axisMinutes = max(1, $axisEnd - $axisStart);
+
+    $axisLabels = collect(range(0, 4))
+        ->map(fn (int $step): string => (string) (int) (($axisStart + $axisMinutes * $step / 4) / 60))
+        ->all();
 
     $percent = function (string $time) use ($axisStart, $axisMinutes): float {
         $minutes = (int) substr($time, 0, 2) * 60 + (int) substr($time, 3, 2);
@@ -49,7 +54,7 @@
         ],
     ];
 
-    $whatsappUrl = 'https://wa.me/'.config('gym.whatsapp').'?text='.urlencode('Hola, quiero reservar la clase de prueba en GyM mSL.');
+    $whatsappUrl = 'https://wa.me/'.config('gym.whatsapp').'?text='.urlencode(config('gym.whatsapp_message'));
 @endphp
 
 <x-layout>
@@ -164,8 +169,8 @@
                 </a>
 
                 <div class="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t-[3px] border-tinta pt-3 text-[10px] uppercase tracking-[0.14em] text-tinta/70">
-                    <span>L–V 6:00–22:00</span>
-                    <span>S 7:00–14:00</span>
+                    <span>{{ $weekdays['short'] }} {{ $weekdays['open'] }}–{{ $weekdays['close'] }}</span>
+                    <span>{{ $saturday['short'] }} {{ $saturday['open'] }}–{{ $saturday['close'] }}</span>
                     <span class="inline-flex items-center gap-2 text-tinta">
                         <span @class([
                             'h-2.5 w-2.5 rounded-full',
@@ -323,7 +328,9 @@
 
                         <div class="px-4 pb-4 pt-4">
                             <div class="flex justify-between text-[9px] uppercase tracking-[0.12em] text-tinta/65">
-                                <span>6</span><span>10</span><span>14</span><span>18</span><span>22</span>
+                                @foreach ($axisLabels as $label)
+                                    <span>{{ $label }}</span>
+                                @endforeach
                             </div>
 
                             <div class="relative mt-1 h-9 border-2 border-tinta/30 bg-papel-hondo">
@@ -421,8 +428,8 @@
                         Horario
                     </p>
                     <ul class="mt-2.5 space-y-1 text-[13px] leading-snug">
-                        <li>Lunes a viernes · 6:00–22:00</li>
-                        <li>Sábado · 7:00–14:00</li>
+                        <li>{{ $weekdays['label'] }} · {{ $weekdays['open'] }}–{{ $weekdays['close'] }}</li>
+                        <li>{{ $saturday['label'] }} · {{ $saturday['open'] }}–{{ $saturday['close'] }}</li>
                         <li class="text-papel/70">Domingo cerrado</li>
                     </ul>
                 </div>

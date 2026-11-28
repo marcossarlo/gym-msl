@@ -1,6 +1,11 @@
 @php
     $whatsapp = 'https://wa.me/'.config('gym.whatsapp').'?text=';
-    $trialUrl = $whatsapp.urlencode('Hola, quiero reservar la clase de prueba gratis en GyM mSL.');
+    $trialUrl = $whatsapp.urlencode('Hola, quiero reservar la clase de prueba gratis en '.config('gym.name').'.');
+    $weekdays = config('gym.hours.weekdays');
+    $saturday = config('gym.hours.saturday');
+    $classHours = collect(config('gym.classes'))->mapWithKeys(
+        fn (array $class): array => [$class['slug'] => implode(' · ', $class['when'])],
+    );
     $roles = [
         [
             'initial' => 'M',
@@ -8,14 +13,14 @@
             'name' => 'Musculación',
             'task' => 'Rutina inicial, técnica y cargas.',
             'shift' => 'Todo el horario',
-            'when' => 'L–V 6:00–22:00',
+            'when' => $weekdays['short'].' '.$weekdays['open'].'–'.$weekdays['close'],
         ],
         [
             'initial' => 'F',
             'room' => 'Sala 2',
             'name' => 'Funcional',
             'task' => 'Circuito con opciones suaves.',
-            'shift' => 'L–V 6:00 · S 8:00',
+            'shift' => $classHours['funcional'],
             'when' => '60 min',
         ],
         [
@@ -23,7 +28,7 @@
             'room' => 'Sala 1',
             'name' => 'Spinning',
             'task' => 'Ritmo, piernas y bicicleta.',
-            'shift' => 'L–V 19:00 · S 9:00',
+            'shift' => $classHours['spinning'],
             'when' => '60 min',
         ],
         [
@@ -31,7 +36,7 @@
             'room' => 'Sala 2',
             'name' => 'Baile',
             'task' => 'Coreografía paso a paso.',
-            'shift' => 'L–V 20:00',
+            'shift' => $classHours['baile'],
             'when' => '60 min',
         ],
     ];

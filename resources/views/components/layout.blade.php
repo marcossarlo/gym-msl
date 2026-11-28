@@ -8,6 +8,9 @@
     $metaDescription = $description ?? ($page['description'] ?? config('gym.description'));
     $path = '/'.ltrim(request()->path(), '/');
     $canonical = rtrim(config('app.url'), '/').($path === '/' ? '' : $path);
+    $whatsappUrl = 'https://wa.me/'.config('gym.whatsapp').'?text='.urlencode(config('gym.whatsapp_message'));
+    $weekdaysHours = config('gym.hours.weekdays');
+    $saturdayHours = config('gym.hours.saturday');
 @endphp
 
 <!DOCTYPE html>
@@ -29,7 +32,7 @@
             :robots="$robots ?? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'"
         />
 
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @vite(['resources/css/app.css'])
     </head>
     <body class="flex min-h-screen flex-col">
         <a
@@ -44,7 +47,7 @@
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5" aria-label="{{ config('gym.name') }}, inicio">
                     <x-logo class="h-10 w-10" />
                     <span class="font-display text-[27px] font-extrabold uppercase leading-none tracking-[0.14em] text-esmalte">
-                        GyM mSL
+                        {{ $siteName }}
                     </span>
                 </a>
 
@@ -65,7 +68,7 @@
 
                 <div class="flex items-center gap-2">
                     <a
-                        href="https://wa.me/{{ config('gym.whatsapp') }}?text={{ urlencode('Hola, quiero reservar la clase de prueba en GyM mSL.') }}"
+                        href="{{ $whatsappUrl }}"
                         class="hidden items-center gap-2 border-2 border-esmalte px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-esmalte transition-colors hover:bg-esmalte hover:text-tinta sm:inline-flex"
                     >
                         <x-icon name="whatsapp" class="h-4 w-4" />
@@ -112,16 +115,16 @@
                         <div class="flex items-center gap-3">
                             <x-logo class="h-10 w-10" />
                             <p class="font-display text-3xl font-extrabold uppercase leading-none tracking-[0.14em] text-esmalte">
-                                GyM mSL
+                                {{ $siteName }}
                             </p>
                         </div>
                         <p class="mt-3 text-sm text-papel/70">{{ config('gym.address') }}</p>
                         <p class="mt-3 text-sm text-papel/70">
-                            L–V 6:00–22:00<br>
-                            S 7:00–14:00
+                            {{ $weekdaysHours['short'] }} {{ $weekdaysHours['open'] }}–{{ $weekdaysHours['close'] }}<br>
+                            {{ $saturdayHours['short'] }} {{ $saturdayHours['open'] }}–{{ $saturdayHours['close'] }}
                         </p>
                         <a
-                            href="https://wa.me/{{ config('gym.whatsapp') }}"
+                            href="{{ $whatsappUrl }}"
                             class="mt-4 inline-flex items-center gap-2 border-2 border-papel/35 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] transition-colors hover:border-esmalte hover:text-esmalte"
                         >
                             <x-icon name="whatsapp" class="h-4 w-4" />

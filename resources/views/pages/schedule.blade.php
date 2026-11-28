@@ -13,14 +13,19 @@
 
     $status = match (true) {
         $isOpen => 'Abierto ahora · cerramos a las '.$closeAt,
-        $isSunday => 'Cerrado · abrimos el lunes a las 6:00',
+        $isSunday => 'Cerrado · abrimos el lunes a las '.$weekdays['open'],
         $now->format('H:i') < $openAt => 'Cerrado · abrimos hoy a las '.$openAt,
-        $isSaturday => 'Cerrado · abrimos el lunes a las 6:00',
-        default => 'Cerrado · abrimos mañana a las '.($now->isFriday() ? '7:00' : '6:00'),
+        $isSaturday => 'Cerrado · abrimos el lunes a las '.$weekdays['open'],
+        default => 'Cerrado · abrimos mañana a las '.($now->isFriday() ? $saturday['open'] : $weekdays['open']),
     };
 
-    $axisStart = 6 * 60;
-    $axisMinutes = 16 * 60;
+    $axisStart = (int) substr($weekdays['open'], 0, 2) * 60;
+    $axisEnd = (int) substr($weekdays['close'], 0, 2) * 60;
+    $axisMinutes = max(1, $axisEnd - $axisStart);
+
+    $axisLabels = collect(range(0, 4))
+        ->map(fn (int $step): string => (string) (int) (($axisStart + $axisMinutes * $step / 4) / 60))
+        ->all();
 
     $percent = function (string $time) use ($axisStart, $axisMinutes): float {
         $minutes = (int) substr($time, 0, 2) * 60 + (int) substr($time, 3, 2);
@@ -52,9 +57,9 @@
     ];
 
     $whatsapp = 'https://wa.me/'.config('gym.whatsapp').'?text=';
-    $bookUrl = $whatsapp.urlencode('Hola, quiero reservar una clase en GyM mSL. ¿Qué hay libre esta semana?');
-    $trialUrl = $whatsapp.urlencode('Hola, quiero reservar la clase de prueba gratis en GyM mSL.');
-    $slotUrl = fn (array $slot, string $day): string => $whatsapp.urlencode('Hola, quiero reservar '.$slot['title'].' ('.$day.') a las '.$slot['start'].' en GyM mSL.');
+    $bookUrl = $whatsapp.urlencode('Hola, quiero reservar una clase en '.config('gym.name').'. ¿Qué hay libre esta semana?');
+    $trialUrl = $whatsapp.urlencode('Hola, quiero reservar la clase de prueba gratis en '.config('gym.name').'.');
+    $slotUrl = fn (array $slot, string $day): string => $whatsapp.urlencode('Hola, quiero reservar '.$slot['title'].' ('.$day.') a las '.$slot['start'].' en '.config('gym.name').'.');
 @endphp
 
 <x-layout>
@@ -96,7 +101,7 @@
         </div>
     </section>
 
-    {{-- Tablero: la semana medida sobre 6:00–22:00 --}}
+    {{-- Tablero: la semana medida sobre el horario de apertura --}}
     <section class="border-b-[3px] border-tinta bg-papel">
         <div class="mx-auto max-w-[1200px] px-5 py-12">
             <div class="flex flex-wrap items-end justify-between gap-4 border-b-[3px] border-tinta pb-4">
@@ -135,7 +140,9 @@
 
                         <div class="px-4 pb-4 pt-4">
                             <div class="flex justify-between text-[9px] uppercase tracking-[0.12em] text-tinta/65">
-                                <span>6</span><span>10</span><span>14</span><span>18</span><span>22</span>
+                                @foreach ($axisLabels as $label)
+                                    <span>{{ $label }}</span>
+                                @endforeach
                             </div>
 
                             <div class="relative mt-1 h-10 border-2 border-tinta/30 bg-papel-hondo">
@@ -207,7 +214,7 @@
 
             <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-[3px] border-tinta bg-papel-hondo px-4 py-3">
                 <p class="font-display text-xl font-bold uppercase leading-none tracking-[0.04em]">Domingo</p>
-                <p class="text-[10px] uppercase tracking-[0.16em] text-tinta/70">Cerrado · abrimos el lunes a las 6:00</p>
+                <p class="text-[10px] uppercase tracking-[0.16em] text-tinta/70">Cerrado · abrimos el lunes a las {{ $weekdays['open'] }}</p>
             </div>
 
             <p class="mt-5 border-t border-tinta/20 pt-3 text-[10px] uppercase tracking-[0.14em] text-tinta/70">

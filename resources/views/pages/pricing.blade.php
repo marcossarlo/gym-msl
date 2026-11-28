@@ -1,7 +1,7 @@
 @php
     $whatsapp = 'https://wa.me/'.config('gym.whatsapp').'?text=';
-    $planUrl = fn (array $plan): string => $whatsapp.urlencode('Hola, quiero el plan '.$plan['name'].' en GyM mSL.');
-    $trialUrl = $whatsapp.urlencode('Hola, quiero reservar la clase de prueba gratis en GyM mSL.');
+    $planUrl = fn (array $plan): string => $whatsapp.urlencode('Hola, quiero el plan '.$plan['name'].' en '.config('gym.name').'.');
+    $trialUrl = $whatsapp.urlencode('Hola, quiero reservar la clase de prueba gratis en '.config('gym.name').'.');
     $weekdays = config('gym.hours.weekdays');
     $saturday = config('gym.hours.saturday');
 @endphp

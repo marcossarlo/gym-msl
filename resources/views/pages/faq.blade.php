@@ -1,6 +1,6 @@
 @php
     $whatsapp = 'https://wa.me/'.config('gym.whatsapp').'?text=';
-    $questionUrl = $whatsapp.urlencode('Hola, tengo una pregunta sobre GyM mSL.');
+    $questionUrl = $whatsapp.urlencode('Hola, tengo una pregunta sobre '.config('gym.name').'.');
 @endphp
 
 <x-layout>
