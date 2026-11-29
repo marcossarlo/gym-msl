@@ -1,73 +1,103 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# GyM mSL
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sitio web público de **GyM mSL**, un gimnasio de barrio en Huancayo (Perú), construido con **Laravel 13** y **Blade**.
 
-## Entorno portable (`.runtime`)
+El sitio existe para que una persona decida en pocas pantallas si el gimnasio encaja con su presupuesto y su semana, y dé el paso de reservar una clase de prueba gratis. En segundo lugar, resuelve consultas de socios actuales: horarios, tarifas y contacto. El canal de reserva y contacto es **WhatsApp**; no hay carrito, pagos ni cuentas de usuario.
 
-Este proyecto incluye PHP y Composer portables dentro de `.runtime/`, sin depender de las versiones instaladas en el sistema.
+## Stack
 
-- PHP 8.4.23 (binario estático de [static-php-cli](https://static-php.dev))
-- Composer 2.11.2
+- **PHP 8.4** y **Laravel 13**
+- **Blade** para las vistas, con **Tailwind CSS 4** y **Vite 8**
+- **spatie/laravel-sitemap** para generar `sitemap.xml`
+- **PHPUnit 12** para las pruebas
+- Entorno portable de PHP y Composer en `.runtime/` (ver más abajo)
+
+## Páginas
+
+| Ruta | Contenido |
+| --- | --- |
+| `/` | Inicio |
+| `/clases` | Clases grupales y musculación |
+| `/horario` | Horarios de atención y clases |
+| `/tarifas` | Precios y planes |
+| `/instalaciones` | Instalaciones del gimnasio |
+| `/equipo` | Entrenadores |
+| `/nosotros` | Historia y propuesta del gimnasio |
+| `/prueba-gratis` | Reserva de clase de prueba |
+| `/contacto` | Datos de contacto y WhatsApp |
+| `/faq` | Preguntas frecuentes |
+
+Además expone `/sitemap.xml` y `/robots.txt` para SEO.
+
+## Requisitos
+
+- PHP 8.4 con las extensiones habituales de Laravel
+- Composer 2
+- Node.js 20+ y npm
+
+Si no quieres instalar PHP ni Composer en el sistema, usa el entorno portable incluido en `.runtime/`.
+
+## Puesta en marcha
 
 ```sh
-.runtime/bin/php -v            # PHP portable
-.runtime/bin/composer install  # Composer portable (cache en .runtime/composer)
-.runtime/bin/artisan serve     # Servidor de desarrollo
+# 1. Dependencias de PHP y JavaScript
+composer install
+npm install
+
+# 2. Configuración local
+cp .env.example .env
+php artisan key:generate
+
+# 3. Base de datos SQLite (vacía; el contenido vive en config/ y las vistas)
+touch database/database.sqlite
+php artisan migrate
+
+# 4. Desarrollo: servidor, Vite y logs en paralelo
+composer run dev
 ```
 
-También puedes usar `export PATH="$PWD/.runtime/bin:$PATH"` para invocar `php`, `composer` y `artisan` directamente.
+También puedes levantar las piezas por separado:
 
-## About Laravel
-
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```sh
+php artisan serve
+npm run dev
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Si usas el entorno portable:
 
-## Contributing
+```sh
+.runtime/bin/composer install
+.runtime/bin/php artisan serve
+# o export PATH="$PWD/.runtime/bin:$PATH" para usar php/composer/artisan directamente
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Para producción, compila los assets con `npm run build`.
 
-## Code of Conduct
+## Pruebas
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```sh
+composer test        # limpia la config y ejecuta la suite
+php artisan test --compact
+```
 
-## Security Vulnerabilities
+Cubren páginas, layout, SEO, sitemap, cabeceras de seguridad y ausencia de datos de negocio inventados.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Datos del negocio
 
-## License
+El sitio no guarda contenido en base de datos. Los datos editables están en:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- `config/gym.php`: nombre, dirección, WhatsApp, horarios, tarifas y textos de contacto.
+- `config/seo.php`: títulos, descripciones, Open Graph y datos estructurados.
+- `.env` → `APP_NAME`, `APP_URL`.
+
+Los datos actuales son **marcadores de posición**: no se deben presentar como información real del negocio hasta reemplazarlos.
+
+## Documentación interna
+
+- `PRODUCT.md`: usuarios, propósito, alcance y principios del producto.
+- `DESIGN.md`: sistema de diseño, tipografía, color y componentes.
+- `AGENTS.md`: convenciones de trabajo para agentes de código.
+
+## Licencia
+
+Código bajo licencia [MIT](https://opensource.org/licenses/MIT).
