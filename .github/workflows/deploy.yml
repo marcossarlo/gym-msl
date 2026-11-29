@@ -54,9 +54,12 @@ jobs:
           port: ${{ secrets.FTP_PORT }}
           protocol: ${{ secrets.FTP_PROTOCOL }}
           local-dir: ./
-          server-dir: ${{ secrets.FTP_REMOTE_DIR }}/
+          server-dir: ${{ secrets.FTP_REMOTE_DIR }}
           log-level: standard
           exclude: |
+            .ftpquota
+            **/.user.ini
+            **/.well-known/**
             **/.git/**
             **/.github/**
             **/.agents/**
