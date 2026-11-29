@@ -1,9 +1,9 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "marcossarlo/gym-msl",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
+    "description": "Sitio web y sistema de gestión para GyM mSL.",
+    "keywords": ["laravel", "gym", "sitio web"],
     "license": "MIT",
     "require": {
         "php": "^8.3",
