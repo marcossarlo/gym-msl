@@ -4,6 +4,8 @@ Sitio web público de **GyM mSL**, un gimnasio de barrio en Huancayo (Perú), co
 
 El sitio existe para que una persona decida en pocas pantallas si el gimnasio encaja con su presupuesto y su semana, y dé el paso de reservar una clase de prueba gratis. En segundo lugar, resuelve consultas de socios actuales: horarios, tarifas y contacto. El canal de reserva y contacto es **WhatsApp**; no hay carrito, pagos ni cuentas de usuario.
 
+![Página de inicio de GyM mSL: propuesta de valor, tarifario y enlace de WhatsApp](public/images/screenshot-home.png)
+
 ## Stack
 
 - **PHP 8.4** y **Laravel 13**
