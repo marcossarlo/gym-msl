@@ -1,3 +1,9 @@
+# Project Guidelines
+
+## Baseline target
+
+This project's Baseline target is Baseline 2024. When implementing web features, use the `modern-web-guidance` skill for current platform guidance and apply its fallbacks for anything not yet Baseline 2024.
+
 <laravel-boost-guidelines>
 === foundation rules ===
 
