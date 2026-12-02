@@ -45,6 +45,29 @@ jobs:
       - name: Compilar assets
         run: npm run build
 
+      - name: Diagnóstico FTPS
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_PORT: ${{ secrets.FTP_PORT }}
+          FTP_PROTOCOL: ${{ secrets.FTP_PROTOCOL }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, os
+          for key in ["FTP_SERVER", "FTP_USERNAME", "FTP_PASSWORD", "FTP_PORT", "FTP_PROTOCOL"]:
+              value = os.environ.get(key, "")
+              digest = hashlib.sha256(value.encode()).hexdigest()[:16]
+              print(f"{key}: len={len(value)} sha256={digest}")
+          PY
+          for family in 4 6; do
+            echo "===== IPv$family ====="
+            curl -$family -v --ssl-reqd --ftp-pasv --max-time 20 \
+              --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/" 2>&1 \
+              | sed -E 's/^(> PASS ).*/\1***/' \
+              | grep -E "Trying|Connected|USER|PASS|230|530|220|Login|Failed" | head -10
+          done
+
       - name: Subir por FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
