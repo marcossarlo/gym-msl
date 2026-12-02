@@ -59,6 +59,7 @@ jobs:
           exclude: |
             .ftpquota
             **/.user.ini
+            **/.well-known/
             **/.well-known/**
             **/.git/**
             **/.github/**
