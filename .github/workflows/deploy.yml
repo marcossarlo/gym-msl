@@ -1,0 +1,93 @@
+name: Deploy a producción
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build y subida por FTPS
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: bcmath, ctype, curl, dom, fileinfo, iconv, intl, mbstring, openssl, pdo_sqlite, tokenizer, xml
+          coverage: none
+          tools: composer:v2
+
+      - name: Instalar dependencias PHP
+        run: composer install --no-dev --prefer-dist --no-interaction --no-progress --optimize-autoloader
+
+      - name: Configurar Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Instalar dependencias JS
+        run: npm ci
+
+      - name: Compilar assets
+        run: npm run build
+
+      - name: Subir por FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: ${{ secrets.FTP_PORT }}
+          protocol: ${{ secrets.FTP_PROTOCOL }}
+          local-dir: ./
+          server-dir: ${{ secrets.FTP_REMOTE_DIR }}
+          log-level: standard
+          exclude: |
+            .ftpquota
+            **/.user.ini
+            **/.well-known/
+            **/.well-known/**
+            **/.git/**
+            **/.github/**
+            **/.agents/**
+            **/.claude/**
+            **/.impeccable/**
+            **/.opencode/**
+            **/.runtime/**
+            **/.vscode/**
+            **/.idea/**
+            **/node_modules/**
+            **/tests/**
+            **/.env
+            **/.env.backup
+            **/*.sqlite
+            **/.phpunit.result.cache
+            **/.phpunit.cache/**
+            **/storage/logs/*.log
+            **/storage/framework/views/*.php
+            **/public/hot
+            **/public/storage/**
+            **/.DS_Store
+            README.md
+            AGENTS.md
+            CLAUDE.md
+            DESIGN.md
+            PRODUCT.md
+            phpunit.xml
+            .mcp.json
+            boost.json
+            opencode.json
