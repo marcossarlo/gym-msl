@@ -104,6 +104,8 @@ jobs:
           if ($code !== true) { @unlink($downPath); http_response_code(500); exit('open: '.$code); }
           $ok = $zip->extractTo($root);
           $zip->close();
+          foreach (glob($root . '/bootstrap/cache/*.php') as $cacheFile) { @unlink($cacheFile); }
+          foreach (glob($root . '/storage/framework/views/*.php') as $viewFile) { @unlink($viewFile); }
           @unlink($zipPath);
           @unlink($downPath);
           @unlink(__FILE__);
