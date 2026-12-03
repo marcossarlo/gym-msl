@@ -78,7 +78,8 @@ jobs:
           fi
 
           REMOTE_DIR="${FTP_REMOTE_DIR%/}"
-          CURL_OPTS=(--ssl-reqd --ftp-pasv --max-time 600 --port "$FTP_PORT" --user "$FTP_USERNAME:$FTP_PASSWORD")
+          FTP_BASE="ftp://$FTP_SERVER:$FTP_PORT"
+          CURL_OPTS=(--ssl-reqd --ftp-pasv --max-time 600 --user "$FTP_USERNAME:$FTP_PASSWORD")
 
           TOKEN="$(openssl rand -hex 32)"
           NAME="__deploy_$(openssl rand -hex 8).php"
@@ -111,15 +112,15 @@ jobs:
             curl "${CURL_OPTS[@]}" \
               -Q "DELE $REMOTE_DIR/deploy.zip" \
               -Q "DELE $REMOTE_DIR/public/$NAME" \
-              "ftp://$FTP_SERVER/" -o /dev/null 2>/dev/null || true
+              "$FTP_BASE/" -o /dev/null 2>/dev/null || true
           }
           trap cleanup EXIT
 
           echo "Subiendo paquete..."
-          curl "${CURL_OPTS[@]}" -T /tmp/deploy.zip "ftp://$FTP_SERVER$REMOTE_DIR/deploy.zip"
+          curl "${CURL_OPTS[@]}" -T /tmp/deploy.zip "$FTP_BASE$REMOTE_DIR/deploy.zip"
 
           echo "Subiendo extractor..."
-          curl "${CURL_OPTS[@]}" -T /tmp/deploy.php "ftp://$FTP_SERVER$REMOTE_DIR/public/$NAME"
+          curl "${CURL_OPTS[@]}" -T /tmp/deploy.php "$FTP_BASE$REMOTE_DIR/public/$NAME"
 
           echo "Extrayendo..."
           RESPONSE="$(curl -fsS --max-time 600 "$DEPLOY_URL/$NAME?token=$TOKEN")"
