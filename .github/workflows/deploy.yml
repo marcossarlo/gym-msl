@@ -95,15 +95,19 @@ jobs:
           ignore_user_abort(true);
           $root = dirname(__DIR__);
           $zipPath = $root . '/deploy.zip';
+          $downPath = $root . '/storage/framework/down';
           if (!is_file($zipPath)) { http_response_code(500); exit('missing zip'); }
           if (!class_exists('ZipArchive')) { http_response_code(500); exit('no ziparchive'); }
+          @file_put_contents($downPath, '{}');
           $zip = new ZipArchive();
           $code = $zip->open($zipPath);
-          if ($code !== true) { http_response_code(500); exit('open: '.$code); }
-          if (!$zip->extractTo($root)) { http_response_code(500); exit('extract failed'); }
+          if ($code !== true) { @unlink($downPath); http_response_code(500); exit('open: '.$code); }
+          $ok = $zip->extractTo($root);
           $zip->close();
           @unlink($zipPath);
+          @unlink($downPath);
           @unlink(__FILE__);
+          if (!$ok) { http_response_code(500); exit('extract failed'); }
           echo "OK\n";
           PHP
           sed -i "s/__TOKEN__/$TOKEN/" /tmp/deploy.php
@@ -112,6 +116,8 @@ jobs:
             curl "${CURL_OPTS[@]}" \
               -Q "DELE $REMOTE_DIR/deploy.zip" \
               -Q "DELE $REMOTE_DIR/public/$NAME" \
+              -Q "DELE $REMOTE_DIR/public/error_log" \
+              -Q "DELE $REMOTE_DIR/storage/framework/down" \
               "$FTP_BASE/" -o /dev/null 2>/dev/null || true
           }
           trap cleanup EXIT
