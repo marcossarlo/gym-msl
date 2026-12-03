@@ -14,8 +14,9 @@ concurrency:
 
 jobs:
   deploy:
-    name: Build y subida por FTPS
+    name: Build y despliegue por FTPS
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     environment: production
 
     steps:
@@ -45,72 +46,86 @@ jobs:
       - name: Compilar assets
         run: npm run build
 
-      - name: Diagnóstico FTPS
+      - name: Empaquetar despliegue
+        run: |
+          rm -f /tmp/deploy.zip
+          zip -rq /tmp/deploy.zip . \
+            -x '.git/*' '.github/*' '.agents/*' '.claude/*' '.impeccable/*' '.opencode/*' '.runtime/*' \
+               '.vscode/*' '.idea/*' 'node_modules/*' 'tests/*' \
+               '.env' '.env.backup' '.env.production' '.ftpquota' '*.sqlite' '*.log' \
+               '.phpunit.result.cache' '.phpunit.cache/*' 'bootstrap/cache/*.php' \
+               'storage/logs/*' 'storage/framework/views/*' 'storage/framework/sessions/*' 'storage/framework/cache/*' \
+               'public/hot' 'public/storage/*' \
+               'README.md' 'AGENTS.md' 'CLAUDE.md' 'DESIGN.md' 'PRODUCT.md' 'phpunit.xml' '.mcp.json' 'boost.json' 'opencode.json'
+          ls -lh /tmp/deploy.zip
+
+      - name: Desplegar por FTPS
+        shell: bash
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           FTP_PORT: ${{ secrets.FTP_PORT }}
           FTP_PROTOCOL: ${{ secrets.FTP_PROTOCOL }}
+          FTP_REMOTE_DIR: ${{ secrets.FTP_REMOTE_DIR }}
+          DEPLOY_URL: ${{ secrets.DEPLOY_URL }}
         run: |
-          python3 - <<'PY'
-          import hashlib, os
-          for key in ["FTP_SERVER", "FTP_USERNAME", "FTP_PASSWORD", "FTP_PORT", "FTP_PROTOCOL"]:
-              value = os.environ.get(key, "")
-              digest = hashlib.sha256(value.encode()).hexdigest()[:16]
-              print(f"{key}: len={len(value)} sha256={digest}")
-          PY
-          for family in 4 6; do
-            echo "===== IPv$family ====="
-            curl -$family -v --ssl-reqd --ftp-pasv --max-time 20 \
-              --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/" 2>&1 \
-              | sed -E 's/^(> PASS ).*/\1***/' \
-              | grep -E "Trying|Connected|USER|PASS|230|530|220|Login|Failed" | head -10
-          done
+          set -euo pipefail
 
-      - name: Subir por FTPS
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          port: ${{ secrets.FTP_PORT }}
-          protocol: ${{ secrets.FTP_PROTOCOL }}
-          local-dir: ./
-          server-dir: ${{ secrets.FTP_REMOTE_DIR }}
-          log-level: standard
-          exclude: |
-            .ftpquota
-            **/.user.ini
-            **/.well-known/
-            **/.well-known/**
-            **/.git/**
-            **/.github/**
-            **/.agents/**
-            **/.claude/**
-            **/.impeccable/**
-            **/.opencode/**
-            **/.runtime/**
-            **/.vscode/**
-            **/.idea/**
-            **/node_modules/**
-            **/tests/**
-            **/.env
-            **/.env.backup
-            **/*.sqlite
-            **/.phpunit.result.cache
-            **/.phpunit.cache/**
-            **/storage/logs/*.log
-            **/storage/framework/views/*.php
-            **/public/hot
-            **/public/storage/**
-            **/.DS_Store
-            README.md
-            AGENTS.md
-            CLAUDE.md
-            DESIGN.md
-            PRODUCT.md
-            phpunit.xml
-            .mcp.json
-            boost.json
-            opencode.json
+          if [ "$FTP_PROTOCOL" != "ftps" ]; then
+            echo "Protocolo no soportado por este script: $FTP_PROTOCOL" >&2
+            exit 1
+          fi
+
+          REMOTE_DIR="${FTP_REMOTE_DIR%/}"
+          CURL_OPTS=(--ssl-reqd --ftp-pasv --max-time 600 --port "$FTP_PORT" --user "$FTP_USERNAME:$FTP_PASSWORD")
+
+          TOKEN="$(openssl rand -hex 32)"
+          NAME="__deploy_$(openssl rand -hex 8).php"
+          echo "::add-mask::$TOKEN"
+          echo "::add-mask::$NAME"
+
+          cat > /tmp/deploy.php <<'PHP'
+          <?php
+          $expected = '__TOKEN__';
+          $provided = $_GET['token'] ?? '';
+          if (!hash_equals($expected, $provided)) { http_response_code(404); exit; }
+          set_time_limit(600);
+          ignore_user_abort(true);
+          $root = dirname(__DIR__);
+          $zipPath = $root . '/deploy.zip';
+          if (!is_file($zipPath)) { http_response_code(500); exit('missing zip'); }
+          if (!class_exists('ZipArchive')) { http_response_code(500); exit('no ziparchive'); }
+          $zip = new ZipArchive();
+          $code = $zip->open($zipPath);
+          if ($code !== true) { http_response_code(500); exit('open: '.$code); }
+          if (!$zip->extractTo($root)) { http_response_code(500); exit('extract failed'); }
+          $zip->close();
+          @unlink($zipPath);
+          @unlink(__FILE__);
+          echo "OK\n";
+          PHP
+          sed -i "s/__TOKEN__/$TOKEN/" /tmp/deploy.php
+
+          cleanup() {
+            curl "${CURL_OPTS[@]}" \
+              -Q "DELE $REMOTE_DIR/deploy.zip" \
+              -Q "DELE $REMOTE_DIR/public/$NAME" \
+              "ftp://$FTP_SERVER/" -o /dev/null 2>/dev/null || true
+          }
+          trap cleanup EXIT
+
+          echo "Subiendo paquete..."
+          curl "${CURL_OPTS[@]}" -T /tmp/deploy.zip "ftp://$FTP_SERVER$REMOTE_DIR/deploy.zip"
+
+          echo "Subiendo extractor..."
+          curl "${CURL_OPTS[@]}" -T /tmp/deploy.php "ftp://$FTP_SERVER$REMOTE_DIR/public/$NAME"
+
+          echo "Extrayendo..."
+          RESPONSE="$(curl -fsS --max-time 600 "$DEPLOY_URL/$NAME?token=$TOKEN")"
+          echo "$RESPONSE"
+          [ "$RESPONSE" = "OK" ]
+
+          echo "Comprobando el sitio..."
+          curl -fsS -o /dev/null --max-time 30 "$DEPLOY_URL/"
+          curl -fsS -o /dev/null --max-time 30 "$DEPLOY_URL/sitemap.xml"
